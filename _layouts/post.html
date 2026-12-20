@@ -10,14 +10,16 @@ layout: default
 {%- assign mid_at = 0 -%}
 {%- if page.mid_cta != false and h2_count >= 4 -%}{%- assign mid_at = h2_count | divided_by: 2 | plus: 1 -%}{%- endif -%}
 <main class="wrap doc post">
-  <p class="crumbs"><a href="{{ '/guides/' | relative_url }}">← Guides</a></p>
+  <p class="crumbs"><a href="{{ '/guides/' | relative_url }}">← Guides &amp; tools</a></p>
   <article>
     <h1>{{ page.title }}</h1>
     <p class="updated">
       {%- if page.last_modified_at %}Updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: '%B %-d, %Y' }}</time>
       {%- else %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>{% endif -%}
     </p>
-    {%- if page.cover %}
+    {%- if page.thumb %}
+    <picture class="post-cover-photo"><source type="image/webp" srcset="{{ page.thumb | append: '.webp' | relative_url }}"><img class="post-cover" src="{{ page.thumb | append: '.jpg' | relative_url }}" alt="{{ page.thumb_alt | default: page.title | escape }}" width="1200" height="600" fetchpriority="high"></picture>
+    {%- elsif page.cover %}
     <img class="post-cover" src="{{ page.image | relative_url }}" alt="{{ page.title | escape }}" width="1200" height="630" fetchpriority="high">
     {%- endif %}
     {% if mid_at > 0 -%}

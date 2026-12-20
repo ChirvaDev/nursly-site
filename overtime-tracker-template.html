@@ -1,0 +1,105 @@
+---
+layout: default
+title: "Free Overtime Tracker Template for Nurses (Excel & PDF)"
+description: "Free overtime tracker template for Excel: log your shifts, see overtime for every pay week and compare it with your pay stub. Plus a printable overtime log."
+permalink: /overtime-tracker-template
+image: /assets/img/templates/overtime-cover.jpg
+last_modified_at: 2026-12-20
+topic: pay
+search_title: "Overtime tracker template (Excel & PDF)"
+search_type: Tool
+search_keywords: "overtime tracker log sheet template excel xlsx spreadsheet google sheets printable pdf record hours worked 12 hour shifts nurse ot"
+ct_key: t-ot-tracker
+---
+<main class="wrap calc-page tpl-page">
+  <header class="calc-head">
+    <p class="eyebrow">Free template</p>
+    <h1>Overtime tracker template</h1>
+    <p class="lead">Log your shifts and see your overtime for every pay week. Made for nurses and anyone on 12-hour or night shifts who wants to check the pay stub.</p>
+  </header>
+
+  <div class="tpl-grid">
+    <article class="tpl-card">
+      <a class="tpl-media" href="{{ '/assets/downloads/nurse-overtime-tracker.xlsx' | relative_url }}" download>
+        <picture><source type="image/webp" srcset="{{ '/assets/img/templates/overtime-excel.webp' | relative_url }}"><img src="{{ '/assets/img/templates/overtime-excel.jpg' | relative_url }}" alt="Overtime tracker in Excel: weeks with 36 and 48 hours, 8 overtime hours and a week where the pay stub is missing 4 hours" width="1280" height="990"></picture>
+      </a>
+      <div class="tpl-body">
+        <h2>Overtime tracker for Excel</h2>
+        <p>Enter start and end times. It handles shifts past midnight, unpaid breaks and differentials, then adds up 53 weeks.</p>
+        <div class="tpl-dl">
+          <a class="btn" href="{{ '/assets/downloads/nurse-overtime-tracker.xlsx' | relative_url }}" download>Download Excel (.xlsx)</a>
+        </div>
+      </div>
+    </article>
+    <article class="tpl-card">
+      <a class="tpl-media" href="{{ '/assets/downloads/overtime-log-sheet-letter.pdf' | relative_url }}">
+        <img src="{{ '/assets/img/templates/overtime-log.png' | relative_url }}" alt="Printable overtime log sheet with columns for date, start, end, break, hours, week total, overtime, reason and pay stub" width="1100" height="850">
+      </a>
+      <div class="tpl-body">
+        <h2>Printable overtime log</h2>
+        <p>One page with 18 lines for your locker or binder. Write down why you stayed and who approved it while you remember.</p>
+        <div class="tpl-dl">
+          <a class="btn" href="{{ '/assets/downloads/overtime-log-sheet-letter.pdf' | relative_url }}" download>Download PDF · Letter</a>
+          <a class="btn-ghost" href="{{ '/assets/downloads/overtime-log-sheet-a4.pdf' | relative_url }}" download>A4</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <aside class="cta-band calc-cta">
+    <img src="{{ '/assets/img/icon.jpg' | relative_url }}" alt="Nursly app icon" width="72" height="72">
+    <h2>Rather not type every shift into Excel?</h2>
+    <p>Nursly does the same on your iPhone. Add a shift in a couple of taps and see the week's overtime right away.</p>
+    {% include app-store-button.html ct="t-ot-tracker-cta" qr="qr-ot-tracker" %}
+  </aside>
+
+  <article class="doc calc-doc">
+    <h2>How to use the Excel tracker</h2>
+    <ol>
+      <li><strong>Start:</strong> change the purple cells. The most important one is the first day of your pay week, because overtime depends on it. Payroll can tell you.</li>
+      <li><strong>Shifts:</strong> add a line for each shift with the date, start and end. Put your night or weekend differential in <em>Extra per hour</em>. If you already know the hours, type them instead.</li>
+      <li><strong>Weeks:</strong> see hours, overtime and overtime pay for each week. Type the overtime hours from your pay stub, and any missing hours turn red.</li>
+    </ol>
+
+    <h2>How the overtime is calculated</h2>
+    <p>Overtime is every hour past 40 in the pay week. It's paid on the week's <strong>regular rate</strong>: your base rate plus differentials, averaged over all hours you worked.</p>
+    <table>
+      <thead><tr><th>Four 12-hour nights</th><th>$40 base + $6 nights</th></tr></thead>
+      <tbody>
+        <tr><td>Hours in the week</td><td>48</td></tr>
+        <tr><td>Overtime hours</td><td>8</td></tr>
+        <tr><td>Overtime pay: 8 × $46 × 1.5</td><td><strong>$552</strong></td></tr>
+        <tr><td>If payroll leaves out the differential: 8 × $40 × 1.5</td><td>$480</td></tr>
+      </tbody>
+    </table>
+    <p>You can change the 40-hour limit and the 1.5 multiplier. The tracker doesn't cover daily overtime or the 8 and 80 system. Our guide explains <a href="{{ '/guides/do-nurses-get-overtime/' | relative_url }}">which overtime rule applies to you</a>.</p>
+
+    <h2>Use it at tax time</h2>
+    <p>In the US, the extra half of your overtime may be deductible for tax years 2025 through 2028. The tracker adds up that half for you on the Start sheet. Compare it with code TT in box 12 of your W-2, then see <a href="{{ '/no-tax-on-overtime-nurses' | relative_url }}">what no tax on overtime saves a nurse</a>. The numbers can differ a little, because the W-2 goes by payday and the tracker goes by week worked.</p>
+
+    <h2>What to write down for each overtime shift</h2>
+    <ul>
+      <li><strong>The real end time,</strong> including charting and handoff after your shift.</li>
+      <li><strong>Missed breaks.</strong> If you worked through an unpaid meal break, it's generally paid time.</li>
+      <li><strong>Why you stayed and who approved it.</strong> It's much easier to fix a stub with a name and a date.</li>
+    </ul>
+    <p>Need a calendar instead of a log? Get the <a href="{{ '/nurse-shift-schedule-template' | relative_url }}">nurse shift schedule template</a>. To check a single week, use the <a href="{{ '/nurse-overtime-calculator' | relative_url }}">nurse overtime calculator</a>.</p>
+
+    <h2>Questions</h2>
+    {% for item in site.data.ot_tracker_faq %}
+    <p><strong>{{ item.q }}</strong><br>{{ item.a }}</p>
+    {% endfor %}
+  </article>
+  <div class="calc-doc">{% include related.html %}</div>
+</main>
+{% include paper-size.html %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [{% for item in site.data.ot_tracker_faq %}
+    {"@type": "Question", "name": {{ item.q | jsonify }}, "acceptedAnswer": {"@type": "Answer", "text": {{ item.a | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor %}
+  ]
+}
+</script>

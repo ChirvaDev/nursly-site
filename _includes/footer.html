@@ -2,35 +2,39 @@
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/icon.jpg' | relative_url }}" alt="Nursly logo" width="32" height="32">{{ site.title }}</a>
-        <p>The nurse shift calendar that shows what you actually earn.</p>
+        <a class="brand" href="{{ t.prefix | append: '/' | relative_url }}"><img src="{{ '/assets/img/icon.jpg' | relative_url }}" alt="Nursly logo" width="32" height="32">{{ site.title }}</a>
+        <p>{{ t.footer.tagline }}</p>
       </div>
       <div>
-        <h4>Product</h4>
-        <a href="{{ '/#features' | relative_url }}">Features</a>
-        <a href="{{ '/pricing' | relative_url }}"{% if page.url == '/pricing' %} aria-current="page"{% endif %}>Pricing</a>
+        <h4>{{ t.footer.product }}</h4>
+        <a href="{{ t.prefix | append: '/#features' | relative_url }}">{{ t.nav.features | escape }}</a>
+        <a href="{{ t.prefix | append: '/pricing' | relative_url }}"{% if page.alt_key == 'pricing' %} aria-current="page"{% endif %}>{{ t.nav.pricing | escape }}</a>
         {%- if site.app_store_id and site.app_store_id != "" %}
         {%- capture ctk %}{% include ct-key.html %}{% endcapture %}{% assign footer_ct = ctk | append: "-footer" %}
-        <a href="{% include app-store-url.html ct=footer_ct %}">Download for iPhone</a>
+        <a href="{% include app-store-url.html ct=footer_ct %}">{{ t.footer.get | escape }}</a>
         {%- endif %}
-        <a href="{{ '/guides/' | relative_url }}">Guides</a>
-        <a href="{{ '/nurse-overtime-calculator' | relative_url }}">Overtime calculator</a>
-        <a href="{{ '/12-hour-shift-schedule' | relative_url }}">12-hour schedule generator</a>
-        <a href="{{ '/nurse-shift-schedule-template' | relative_url }}">Printable schedule template</a>
-        <a href="{{ '/about' | relative_url }}">About</a>
+        <a href="{{ '/about' | relative_url }}">{{ t.nav.about | escape }}</a>
       </div>
       <div>
-        <h4>Help</h4>
-        <a href="{{ '/support' | relative_url }}">Support</a>
-        <a href="{{ '/#faq' | relative_url }}">FAQ</a>
-        <a href="mailto:{{ site.email }}">Contact</a>
+        <h4>{{ t.footer.tools }}</h4>
+        {%- assign all_free = site.data.templates | concat: site.data.tools %}
+        {%- for tl in all_free %}
+        <a href="{{ tl.url | relative_url }}">{{ tl.short }}</a>
+        {%- endfor %}
+        <a href="{{ '/guides/' | relative_url }}">{{ t.footer.all | escape }}</a>
       </div>
       <div>
-        <h4>Legal</h4>
-        <a href="{{ '/privacy' | relative_url }}">Privacy Policy</a>
-        <a href="{{ '/terms' | relative_url }}">Terms of Use</a>
+        <h4>{{ t.footer.help }}</h4>
+        <a href="{{ t.prefix | append: '/support' | relative_url }}">{{ t.nav.support | escape }}</a>
+        <a href="{{ t.prefix | append: '/#faq' | relative_url }}">FAQ</a>
+        <a href="mailto:{{ site.email }}">{{ t.footer.contact | escape }}</a>
+      </div>
+      <div>
+        <h4>{{ t.footer.legal }}</h4>
+        <a href="{{ '/privacy' | relative_url }}">{{ t.nav.privacy | escape }}</a>
+        <a href="{{ '/terms' | relative_url }}">{{ t.nav.terms | escape }}</a>
       </div>
     </div>
-    <p class="footer-legal">© {{ site.time | date: '%Y' }} {{ site.title }}. Made for nurses and healthcare shift workers.</p>
+    <p class="footer-legal">© {{ site.time | date: '%Y' }} {{ site.title }}. {{ t.footer.made }}</p>
   </div>
 </footer>

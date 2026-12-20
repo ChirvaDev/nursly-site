@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "12-Hour Shift Schedule Generator (Pitman, DuPont)"
-description: Free 12-hour shift schedule generator for nurses. Pick Pitman, DuPont, 4 on 4 off or your own rotation and get a printable calendar with hours and overtime.
+title: "12-Hour Shift Schedule for Nurses: Free Generator"
+description: "12-hour shift schedule examples for nurses and a free generator: Pitman, DuPont, 4 on 4 off, 3×12 or your own. Print your calendar with hours and overtime."
 permalink: /12-hour-shift-schedule
 search_title: "12-hour shift schedule generator"
 search_type: Tool
@@ -11,7 +11,7 @@ ct_key: t-schedule
 <main class="wrap calc-page">
   <header class="calc-head">
     <p class="eyebrow">Free tool</p>
-    <h1>12-hour shift schedule generator</h1>
+    <h1>12-hour shift schedule for nurses: free generator</h1>
     <p class="lead">Pick a rotation and a start date to see your schedule for the months ahead — with hours per week, weekends off and overtime worked out. Print it or share the link with your team.</p>
   </header>
 
@@ -95,7 +95,9 @@ ct_key: t-schedule
     <h2>How to use this generator</h2>
     <p>Choose your rotation and the date your cycle starts — the first shift of a block. The calendar repeats the pattern from that day. Change the shift length if you don't work 12-hour shifts, and set the day your pay week starts to see how hours fall into each paycheck. The link updates as you go, so you can bookmark it or send it to your team.</p>
 
-    <h2>Common 12-hour rotations</h2>
+    <h2>12-hour shift schedule examples</h2>
+    <p>Many hospital nurses <a href="{{ '/guides/how-many-days-a-week-do-nurses-work/' | relative_url }}">work three 12-hour shifts a week</a>, 36 hours in total. Units that need fixed teams around the clock use a repeating rotation instead. Here are the common ones, with how many hours each averages.</p>
+    {% include figure.html src="/assets/blog/pitman-schedule/cycle" w=1280 h=668 alt="Pitman 2-2-3 example starting Monday. Week 1: work Monday, Tuesday, Friday, Saturday, Sunday. Week 2: work Wednesday and Thursday" caption="Example: one two-week Pitman (2-2-3) cycle. Yellow = 12-hour shift." %}
     <div class="table-wrap">
       <table class="breakdown">
         <thead><tr><th>Rotation</th><th>Cycle</th><th>Pattern</th><th>Avg / week</th></tr></thead>
@@ -113,7 +115,11 @@ ct_key: t-schedule
     <p>Most 24/7 rotations average 42 hours a week because two 12-hour shifts cover each day across four teams. Hospitals that keep nurses at 36 hours usually use self-scheduling or a fixed three-shift week instead.</p>
 
     <h2>Does your rotation earn overtime?</h2>
+    {% include figure.html src="/assets/blog/pitman-schedule/hours" w=1280 h=660 alt="Pitman pay weeks alternate between 36 and 48 hours, with 8 hours over the 40-hour line every second week" caption="Pitman pay weeks: 36 h, then 48 h. The dark part is over 40 hours." %}
     <p>A 42-hour average rarely means 42 hours every week. On Pitman, for example, most pay weeks alternate between 36 and 48 hours — and those extra 8 hours are usually paid as overtime. To see what a week like that pays with your night and weekend differentials, use the <a href="{{ '/nurse-overtime-calculator' | relative_url }}">nurse overtime calculator</a>.</p>
+
+    <h2>Want it on paper?</h2>
+    <p>Print the calendar above, or use the <a href="{{ '/nurse-shift-schedule-template' | relative_url }}">free printable nurse shift schedule template</a> with boxes for hours and monthly totals. For how each rotation feels to work, see the guides to <a href="{{ '/guides/pitman-schedule/' | relative_url }}">Pitman</a>, <a href="{{ '/guides/dupont-schedule/' | relative_url }}">DuPont</a> and <a href="{{ '/guides/4-on-4-off-schedule/' | relative_url }}">4 on 4 off</a>.</p>
 
     <h2>Questions</h2>
     {% for item in site.data.schedule_faq %}
@@ -170,7 +176,7 @@ ct_key: t-schedule
 
     var h = Math.max(0, parseFloat($('hours').value) || 0);
     var start = dayNum($('start').value);
-    if (start === null) { start = todayNum(); $('start').value = iso(start); }
+    if (start === null) { start = todayNum(); start -= (dow(start) + 6) % 7; $('start').value = iso(start); } // default: this week's Monday, so Pitman shows its real 36/48 h weeks and weekends off
     if (pr.sunday) start -= dow(start);
     var code = function (n) { return p.charAt(((n - start) % L + L) % L); };
 

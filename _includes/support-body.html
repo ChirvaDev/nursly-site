@@ -1,0 +1,28 @@
+{%- comment -%}Same markup for every language. L and t (site.data.i18n[L]) are set here because includes run before the layout.{%- endcomment -%}
+{%- assign L = page.lang | default: "en" -%}{%- assign t = site.data.i18n[L] -%}{%- assign pre = L | append: "-" -%}{%- if L == "en" -%}{%- assign pre = "" -%}{%- endif -%}
+{%- assign s = t.support -%}
+{%- capture mail %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endcapture %}
+<main class="wrap doc">
+  <h1>{{ s.h1 }}</h1>
+  <p class="updated">{{ s.intro }}</p>
+
+  <div class="card support-hero">
+    <p class="eyebrow">{{ s.in_app }}</p>
+    <h2>{{ s.path | escape }}</h2>
+    <ul class="support-actions">
+      <li><span class="ic">💡</span><div><strong>{{ s.a1.h }}</strong><br>{{ s.a1.p }}</div></li>
+      <li><span class="ic">🐞</span><div><strong>{{ s.a2.h }}</strong><br>{{ s.a2.p }}</div></li>
+      <li><span class="ic">💬</span><div><strong>{{ s.a3.h }}</strong><br>{{ s.a3.p }}</div></li>
+    </ul>
+    <p class="fine">{{ s.fine }}</p>
+  </div>
+
+  <h2>{{ s.cant_h }}</h2>
+  <p>{{ s.cant | replace: "EMAIL", mail }}</p>
+
+  <h2>{{ s.common }}</h2>
+  {% for item in s.qa %}
+  <p><strong>{{ item.q }}</strong><br>{{ item.a }}</p>
+  {% endfor %}
+  <p>{{ s.more }} <a href="{{ t.prefix | append: '/#faq' | relative_url }}">FAQ</a>.</p>
+</main>

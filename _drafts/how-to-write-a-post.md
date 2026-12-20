@@ -14,6 +14,11 @@ cover: true
 # cta_text: "Nursly adds up your weekly hours and pays overtime at the full rate."
 ---
 
+<!-- REQUIRED for every page on this site: Obsidian "Shared Playbooks/Page Review Gate".
+     Gate 0 before writing: autocomplete evidence for the EXACT title phrase + matching intent +
+     the searcher can become an app user. After writing: review gates 1-4 (truth checked against
+     the app code, visuals, ct + CTAs, title/links/FAQ). No publishing with an open blocker. -->
+
 **Answer the question in the first paragraph, in bold.** Use the main search
 phrase naturally once or twice. Then link the matching free tool, if there is one.
 

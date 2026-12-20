@@ -1,0 +1,158 @@
+---
+layout: default
+title: "Average Night Shift Differential for Nurses (2026 Data)"
+description: "What nurses really get for nights: differentials from real hospital contracts, typical ranges, weekend rates and a calculator for your yearly extra pay."
+permalink: /nurse-night-shift-differential
+image: /assets/blog/night-shift-differential/cover.jpg
+last_modified_at: 2026-11-01
+topic: pay
+search_title: "Night shift differential: real rates & calculator"
+search_type: Tool
+search_keywords: "average night shift differential nurse rn how much per hour percent weekend evening hospital contract kaiser va uc premium pay extra"
+ct_key: t-night-diff
+---
+<main class="wrap calc-page">
+  <header class="calc-head">
+    <p class="eyebrow">Free tool &amp; pay data · Updated November 2026</p>
+    <h1>Average night shift differential for nurses</h1>
+    <p class="lead"><strong>Most night differentials fall around $3–$8 an hour, or about 10–15% of base pay.</strong> In the real hospital documents below, flat rates ran from $5 to $8, with a middle value of $6. See what yours is worth in a year.</p>
+  </header>
+
+  <div class="calc" id="calc">
+    <section class="calc-card" style="grid-column:1/-1">
+      <h2>What is your differential worth?</h2>
+      <div class="fields">
+        <label>Base hourly rate<input id="base" type="number" inputmode="decimal" min="0" step="0.5" value="45"></label>
+        <label>Differential type
+          <select id="kind"><option value="flat">$ per hour</option><option value="pct">% of base</option></select>
+        </label>
+        <label>Differential<input id="amount" type="number" inputmode="decimal" min="0" step="0.25" value="6"></label>
+        <label>Hours paid at this rate, per shift<input id="hours" type="number" inputmode="decimal" min="0" max="24" step="0.5" value="12"></label>
+        <label>Night shifts per week<input id="shifts" type="number" inputmode="decimal" min="0" max="7" step="1" value="3"></label>
+        <label>Weeks worked per year<input id="weeks" type="number" inputmode="decimal" min="0" max="52" step="1" value="48"></label>
+      </div>
+    </section>
+    <section class="calc-card calc-result" aria-live="polite">
+      <h2>Your extra pay</h2>
+      <div class="totals">
+        <div><span>Per shift</span><strong id="oShift">–</strong></div>
+        <div class="net"><span>Per year</span><strong id="oYear">–</strong></div>
+        <div><span>Night rate</span><strong id="oRate">–</strong></div>
+      </div>
+      <div class="totals small">
+        <div><span>As % of base</span><strong id="oPct">–</strong></div>
+        <div><span>As $ per hour</span><strong id="oFlat">–</strong></div>
+        <div><span>Vs $6 middle value</span><strong id="oMid">–</strong></div>
+      </div>
+      <p class="fine">Before tax and without overtime. Estimate only, not payroll advice.</p>
+    </section>
+  </div>
+
+  <aside class="cta-band calc-cta">
+    <img src="{{ '/assets/img/icon.jpg' | relative_url }}" alt="Nursly app icon" width="72" height="72">
+    <h2>See your differentials on every shift</h2>
+    <p>Enter your base rate and night differential in Nursly once, and each shift shows what it earns, including overtime.</p>
+    {% include app-store-button.html ct="t-night-diff-cta" qr="qr-night-diff" %}
+  </aside>
+
+  <article class="doc calc-doc">
+    <h2>Real night differentials from hospital documents</h2>
+    <p>No official survey publishes nurse differentials, and most numbers online are estimates. So we went to the source: union contract summaries, employer pages and federal law.</p>
+    {% include figure.html src="/assets/blog/night-shift-differential/contracts" w=1280 h=1142 alt="Night differential per hour: UC San Diego $5.00, UW Medical Center Northwest $5.00, St Clare $5.50, Ocean Beach $5.75, UC Davis $6.00, Seattle Children's $7.00, PeaceHealth Southwest $7.75, PeaceHealth St. Joseph $8.00, Hillsboro $8.00" caption="Flat night rates from the table below. The middle value is $6.00." %}
+    <table>
+      <thead><tr><th>Hospital or employer</th><th>Night</th><th>Other</th><th>Source</th></tr></thead>
+      <tbody>
+        {% for r in site.data.night_differentials %}
+        <tr><td>{{ r.employer }}</td><td>{{ r.night }}</td><td>{{ r.other }}</td><td><a href="{{ r.url }}" rel="nofollow">{{ r.status }}</a></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="fine">Tentative agreements may have changed before ratification, and every contract has its own rules. This is a small sample, mostly unionized hospitals in Washington, California and Oregon. It isn't a national average, and non-union hospitals may pay less.</p>
+
+    <h2>Typical ranges by hospital type</h2>
+    <table>
+      <thead><tr><th>Type of hospital</th><th>Night differential, per hour</th></tr></thead>
+      <tbody>
+        <tr><td>Rural or small</td><td>$1.50–$3</td></tr>
+        <tr><td>Community</td><td>$3–$5</td></tr>
+        <tr><td>Major academic center</td><td>$7–$10</td></tr>
+        <tr><td>Unionized (CA, NY, WA)</td><td>$6–$12</td></tr>
+      </tbody>
+    </table>
+    <p class="fine">Estimates from <a href="https://nursesalaryintel.com/salary-negotiation/night-shift-differential-pay" rel="nofollow">NurseSalaryIntel</a> (April 2026). It doesn't publish its underlying data, so use these as a rough guide.</p>
+    <p>For scale, the <a href="https://www.bls.gov/ooh/healthcare/registered-nurses.htm" rel="nofollow">median RN earned $46.90 an hour</a> in May 2025. At that rate, $6 is about 13% and a 10% differential is about $4.69.</p>
+
+    <h2>The rule that can cost you more than the rate</h2>
+    <p>Two hospitals can both pay $6 and pay you very differently, because of <em>which hours</em> count.</p>
+    {% include figure.html src="/assets/blog/night-shift-differential/window" w=1280 h=604 alt="On a 7 pm to 7 am shift at $6 an hour, paying the whole shift earns $72, while paying only 11 pm to 7 am earns $48" caption="The same $6 differential on a 7 pm–7 am shift. Over 144 shifts a year, the gap is $3,456." %}
+    <ul>
+      <li><strong>Window only:</strong> Kittitas Valley Health pays its 12% for time worked between 11 pm and 7 am.</li>
+      <li><strong>Whole shift by majority:</strong> the PeaceHealth Southwest summary pays the full shift at the rate that applied to most of its hours.</li>
+      <li><strong>Whole shift with a minimum:</strong> VA nurses get 10% for every hour if at least four hours fall between 6 pm and 6 am.</li>
+    </ul>
+    <p>Set <em>Hours paid at this rate</em> in the calculator to match your contract. If your pay stub looks low, the window is the first thing to check.</p>
+
+    <h2>Weekend and evening differentials</h2>
+    <p>In these documents, flat weekend rates ran from $3.50 to $5.25 an hour, and VA nurses get 25% of base. The one evening rate here is $3.00 at UW Medical Center – Northwest. Differentials usually stack, so a Saturday night can earn both. Our <a href="{{ '/guides/shift-differential-pay/' | relative_url }}">shift differential guide</a> shows how stacking and overtime work.</p>
+
+    <h2>What to ask before you take a night job</h2>
+    <ul>
+      <li>Is the differential flat or a percentage of base?</li>
+      <li>Is it paid for the whole shift or only for certain hours?</li>
+      <li>Is there an extra rate for weekends or for committing to nights?</li>
+      <li>Does a raise or a new contract change it, and when?</li>
+      <li>Is it included in your overtime rate?</li>
+    </ul>
+    <p>To see a full week with these rates, try the <a href="{{ '/nurse-overtime-calculator' | relative_url }}">nurse overtime and differential calculator</a>.</p>
+
+    <h2>Know a rate we're missing?</h2>
+    <p>Public numbers are thin. If your contract or pay policy lists your differential, <a href="mailto:{{ site.email }}?subject=Night%20differential%20data&amp;body=Hospital%20and%20state%3A%0ANight%20differential%3A%0AWeekend%20or%20evening%3A%0AHours%20it%20applies%20to%3A%0ALink%20to%20the%20contract%20if%20public%3A">send us the hospital, the rate and the hours it covers</a>. We won't publish your name, and we'll check each rate before adding it.</p>
+
+    <h2>Questions</h2>
+    {% for item in site.data.night_diff_faq %}
+    <p><strong>{{ item.q }}</strong><br>{{ item.a }}</p>
+    {% endfor %}
+  </article>
+
+  <aside class="cta-band calc-cta">
+    <img src="{{ '/assets/img/icon.jpg' | relative_url }}" alt="Nursly app icon" width="72" height="72">
+    <h2>Check your pay, shift by shift</h2>
+    <p>Nursly keeps your schedule and your pay together, with night, evening and weekend differentials applied for you.</p>
+    {% include app-store-button.html ct="t-night-diff-end" %}
+  </aside>
+  <div class="calc-doc">{% include related.html %}</div>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function num(id) { var v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : 0; }
+  function money(v) { return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function whole(v) { return '$' + Math.round(v).toLocaleString('en-US'); }
+  function calc() {
+    var base = num('base'), amount = num('amount'), pct = $('kind').value === 'pct';
+    var perHour = pct ? base * amount / 100 : amount;
+    var perShift = perHour * num('hours');
+    var mid = perHour - 6;
+    $('oShift').textContent = money(perShift);
+    $('oYear').textContent = whole(perShift * num('shifts') * num('weeks'));
+    $('oRate').textContent = money(base + perHour);
+    $('oPct').textContent = base > 0 ? (Math.round(perHour / base * 1000) / 10) + '%' : '–';
+    $('oFlat').textContent = money(perHour);
+    $('oMid').textContent = (mid >= 0 ? '+' : '−') + money(Math.abs(mid));
+  }
+  $('calc').addEventListener('input', calc);
+  $('calc').addEventListener('change', calc);
+  calc();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [{% for item in site.data.night_diff_faq %}
+    {"@type": "Question", "name": {{ item.q | jsonify }}, "acceptedAnswer": {"@type": "Answer", "text": {{ item.a | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor %}
+  ]
+}
+</script>

@@ -226,3 +226,33 @@ build(f"nurse-shift-calendar-{YEAR}-letter.pdf", landscape(letter), calendar.SUN
 build(f"nurse-shift-calendar-{YEAR}-a4.pdf", landscape(A4), calendar.MONDAY, True)
 build("nurse-shift-schedule-template-letter.pdf", landscape(letter), calendar.SUNDAY, False)
 build("nurse-shift-schedule-template-a4.pdf", landscape(A4), calendar.MONDAY, False)
+
+
+def overtime_log(name, size):
+    """One-page overtime log: a line per shift with extra time, checked against the pay stub."""
+    c = canvas.Canvas(str(OUT / name), pagesize=size)
+    c.setTitle("Overtime Log Sheet — Nursly"); c.setAuthor("Nursly · nursly.app")
+    W, H = size
+    M = 30
+    c.setFillColor(INK); c.setFont("Helvetica-Bold", 24); c.drawString(M, H - M - 18, "Overtime log")
+    c.setFillColor(MUTED); c.setFont("Helvetica", 9.5)
+    c.drawString(M, H - M - 36, "Name: __________________________   Unit: ______________   Pay week starts on: ____________   Overtime after: ______ hours a week")
+    cols = [("DATE", .10), ("START", .08), ("END", .08), ("BREAK", .07), ("HOURS", .08), ("WEEK TOTAL", .10), ("OVERTIME", .09), ("WHY / WHO APPROVED IT", .30), ("ON PAY STUB", .10)]
+    top, bottom, head, n = H - M - 50, 56, 18, 18
+    c.setFillColor(INK); c.roundRect(M, top - head, W - 2 * M, head, 5, stroke=0, fill=1)
+    rh = (top - head - 3 - bottom) / n
+    x = M
+    for t, share in cols:
+        cw = (W - 2 * M) * share
+        c.setFillColor(white); c.setFont("Helvetica-Bold", 8); c.drawCentredString(x + cw / 2, top - 12, t)
+        for r in range(n):
+            c.setFillColor(SOFT if t == "OVERTIME" else white); c.setStrokeColor(LINE); c.setLineWidth(.8)
+            c.rect(x, top - head - 3 - rh * (r + 1), cw, rh, stroke=1, fill=1)
+        x += cw
+    footer(c, W, M, "pdf-overtime")
+    c.showPage(); c.save()
+    print(name)
+
+
+overtime_log("overtime-log-sheet-letter.pdf", landscape(letter))
+overtime_log("overtime-log-sheet-a4.pdf", landscape(A4))

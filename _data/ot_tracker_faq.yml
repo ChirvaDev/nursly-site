@@ -1,0 +1,12 @@
+- q: Is the overtime tracker free?
+  a: Yes. Download it and use it as long as you like. No email or sign-up.
+- q: Does it work in Google Sheets?
+  a: It's a standard .xlsx file without macros. Upload it to Google Drive and open it with Google Sheets, or open it in Numbers on a Mac, iPhone or iPad. We checked the formulas for Excel, so compare your first week by hand in other apps.
+- q: How do I track overtime for 12-hour shifts?
+  a: Add up the hours in each pay week, not each day. Three 12-hour shifts are 36 hours with no overtime. A fourth shift makes 48, so 8 hours are overtime under the usual 40-hour rule.
+- q: Can I track overtime for 2026?
+  a: Yes. On the Start sheet, change the first day to the start of the pay week that includes January 1, 2026. The tracker then covers 53 weeks from that day.
+- q: Does it handle daily overtime or 8 and 80?
+  a: No. It counts weekly overtime only. If you're paid daily overtime in California or your hospital uses the 8 and 80 system, use the tracker for your hours and check the overtime by hand.
+- q: Is there an app that tracks overtime?
+  a: Nursly does it on iPhone. You add your shifts, and it adds up the week and marks the hours past your limit. Your first 10 shifts are free.

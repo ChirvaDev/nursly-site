@@ -1,0 +1,74 @@
+{%- comment -%}Same markup for every language. L and t (site.data.i18n[L]) are set here because includes run before the layout.{%- endcomment -%}
+{%- assign L = page.lang | default: "en" -%}{%- assign t = site.data.i18n[L] -%}{%- assign pre = L | append: "-" -%}{%- if L == "en" -%}{%- assign pre = "" -%}{%- endif -%}
+{%- assign faq = t.pricing_faq | default: site.data.pricing_faq -%}
+<main class="home">
+  <section class="section page-top">
+    <div class="wrap">
+      <div class="section-head">
+        <h1>{{ t.pricing.h1 }}</h1>
+        <p>{{ t.pricing.p }}</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <h3>{{ t.pricing.free }}</h3>
+          <p class="plan-price">{{ t.pricing.zero | default: "$0" }}</p>
+          <p class="plan-sub">{{ t.pricing.free_sub }}</p>
+          <ul class="checks">
+            {%- for x in t.pricing.free_list %}
+            <li>{{ x | escape }}</li>
+            {%- endfor %}
+          </ul>
+        </div>
+        <div class="plan plan-pro">
+          <p class="plan-badge">{{ t.pricing.badge }}</p>
+          <h3>Nursly Pro</h3>
+          <p class="plan-price">{{ t.pricing.pro_price }}</p>
+          <p class="plan-sub">{{ t.pricing.pro_sub }}</p>
+          <ul class="checks">
+            {%- for x in t.pricing.pro_list %}
+            <li>{{ x | escape }}</li>
+            {%- endfor %}
+          </ul>
+        </div>
+      </div>
+      <p class="fine center">{{ t.pricing.note }}</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap narrow">
+      <div class="section-head"><h2>{{ t.pricing.faq_h }}</h2></div>
+      <div class="faq">
+        {% for item in faq %}
+        <details>
+          <summary>{{ item.q }}</summary>
+          <p>{{ item.a }}</p>
+        </details>
+        {% endfor %}
+      </div>
+      <p class="faq-more">{{ t.pricing.faq_more }} <a href="{{ t.prefix | append: '/support' | relative_url }}">{{ t.home.faq_link }}</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta-band">
+        <img src="{{ '/assets/img/icon.jpg' | relative_url }}" alt="Nursly app icon" width="88" height="88">
+        <h2>{{ t.pricing.cta_h }}</h2>
+        <p>{{ t.pricing.cta_p }}</p>
+        {% assign c = pre | append: "pricing-cta" %}{% assign q = "qr-" | append: pre | append: "pricing" %}{% include app-store-button.html ct=c qr=q %}
+      </div>
+    </div>
+  </section>
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "{{ t.html }}",
+  "mainEntity": [{% for item in faq %}
+    {"@type": "Question", "name": {{ item.q | jsonify }}, "acceptedAnswer": {"@type": "Answer", "text": {{ item.a | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor %}
+  ]
+}
+</script>

@@ -1,0 +1,190 @@
+---
+layout: default
+title: "No Tax on Overtime for Nurses: 2026 Calculator"
+description: "See how much the no tax on overtime deduction could save you as a nurse. Covers 12-hour shifts, differentials, double time, 8 and 80 and W-2 code TT."
+permalink: /no-tax-on-overtime-nurses
+image: /assets/blog/no-tax-on-overtime-nurses/cover.jpg
+last_modified_at: 2026-12-20
+topic: pay
+search_title: "No tax on overtime for nurses: calculator"
+search_type: Tool
+search_keywords: "no tax on overtime nurses rn calculator 2026 2025 deduction irs w-2 box 12 code tt schedule 1-a qualified overtime double time 8/80 refund qualify"
+ct_key: t-no-tax-ot
+---
+<main class="wrap calc-page">
+  <header class="calc-head">
+    <p class="eyebrow">Free calculator · Tax year 2026</p>
+    <h1>No tax on overtime for nurses</h1>
+    <p class="lead"><strong>Yes, most hourly nurses qualify, but only the extra half of time and a half is deductible.</strong> If you earn $51 an hour and $76.50 for overtime, $25.50 of that hour counts. See what it could save you.</p>
+  </header>
+
+  <div class="calc" id="calc">
+    <section class="calc-card">
+      <h2>Your overtime in 2026</h2>
+      <div class="fields">
+        <label>Base hourly rate ($)<input id="base" type="number" inputmode="decimal" min="0" step="0.5" value="45"></label>
+        <label>Average differential ($ per hour)<input id="diff" type="number" inputmode="decimal" min="0" step="0.5" value="6"></label>
+        <label>Overtime hours in the year<input id="hours" type="number" inputmode="decimal" min="0" step="4" value="200"></label>
+        <label>Overtime is paid at
+          <select id="mult"><option value="1.5">1.5x</option><option value="2">2x (double time)</option></select>
+        </label>
+        <label class="span2">Have your W-2? Box 12, code TT ($)<input id="tt" type="number" inputmode="decimal" min="0" step="100" placeholder="Optional, replaces the estimate"></label>
+      </div>
+      <p class="fine">Count hours past 40 in a week. On a 3 × 12 schedule, each extra 12-hour shift adds 8.</p>
+    </section>
+    <section class="calc-card">
+      <h2>Your tax return</h2>
+      <div class="fields">
+        <label class="span2">Filing status
+          <select id="status"><option value="s">Single</option><option value="h">Head of household</option><option value="j">Married filing jointly</option><option value="m">Married filing separately</option></select>
+        </label>
+        <label class="span2">Total income for the year, before tax ($)<input id="income" type="number" inputmode="decimal" min="0" step="1000" value="110000"></label>
+      </div>
+      <p class="fine">Include overtime, and your spouse's income if you file jointly. We assume the standard deduction and no other deductions or credits.</p>
+    </section>
+    <section class="calc-card calc-result" aria-live="polite">
+      <h2>Your estimate</h2>
+      <div class="totals">
+        <div class="net"><span>Federal income tax saved</span><strong id="oSave">–</strong></div>
+        <div><span>Total overtime pay</span><strong id="oPay">–</strong></div>
+        <div><span>You can deduct</span><strong id="oDed">–</strong></div>
+      </div>
+      <p id="oNote" class="fine"></p>
+      <p class="fine">Estimate for tax year 2026. Not tax advice. Your return uses the W-2 figure, not this one.</p>
+    </section>
+  </div>
+
+  <aside class="cta-band calc-cta">
+    <img src="{{ '/assets/img/icon.jpg' | relative_url }}" alt="Nursly app icon" width="72" height="72">
+    <h2>Know your overtime before the W-2 arrives</h2>
+    <p>Nursly adds up each week as you enter shifts and shows the hours past 40, paid on your full rate with differentials.</p>
+    {% include app-store-button.html ct="t-no-tax-ot-cta" qr="qr-no-tax-ot" %}
+  </aside>
+
+  <article class="doc calc-doc">
+    <h2>What part of your overtime counts</h2>
+    <p>The name is misleading. Your overtime isn't tax-free: you get a deduction for the part of overtime that is <em>above</em> your regular rate, as long as federal law requires it.</p>
+    {% include figure.html src="/assets/blog/no-tax-on-overtime-nurses/split" w=1280 h=566 alt="One overtime hour at $76.50: $51.00 is regular pay and taxed as usual, $25.50 is the extra half and can be deducted" caption="One overtime hour at a $45 base rate with a $6 night differential." %}
+    <table>
+      <thead><tr><th>Pay</th><th>Does it count?</th></tr></thead>
+      <tbody>
+        <tr><td>Hours past 40 in a week, at time and a half</td><td><strong>Yes</strong>, the extra half</td></tr>
+        <tr><td>Hours past 40 at double time</td><td><strong>Partly</strong>: half of your regular rate, not the full extra</td></tr>
+        <tr><td>Overtime under a hospital's 8 and 80 system</td><td><strong>Yes</strong>, the premium that system requires</td></tr>
+        <tr><td>Daily overtime from state law or a contract, in a week of 40 hours or less</td><td><strong>No</strong></td></tr>
+        <tr><td>Holiday or weekend premium in a week of 40 hours or less</td><td><strong>No</strong></td></tr>
+        <tr><td>Extra shift paid at your normal rate, hours 37 to 40</td><td><strong>No</strong></td></tr>
+      </tbody>
+    </table>
+    <p>This matters most in California. Daily overtime there can add up even in a 36-hour week, but it comes from state law, so on its own it doesn't earn the federal deduction. Not sure which hours are overtime? See <a href="{{ '/guides/do-nurses-get-overtime/' | relative_url }}">when nurse overtime starts</a>.</p>
+
+    <h2>An example with 12-hour nights</h2>
+    <p>You're single, with a $45 base rate and a $6 night differential, so your regular rate is $51. In 2026 you picked up a fourth shift in 25 weeks.</p>
+    <table>
+      <tbody>
+        <tr><td>Overtime hours: 25 weeks × 8</td><td>200</td></tr>
+        <tr><td>Overtime pay: 200 × $76.50</td><td>$15,300</td></tr>
+        <tr><td>Deductible half: 200 × $25.50</td><td>$5,100</td></tr>
+        <tr><td>Federal tax saved in the 22% bracket</td><td><strong>$1,122</strong></td></tr>
+      </tbody>
+    </table>
+    <p>So the saving is about 7% of the overtime pay. Good to have, but not a reason to pick up a shift you don't want.</p>
+
+    <h2>Who qualifies</h2>
+    <ul>
+      <li><strong>You're paid overtime that federal law requires.</strong> That covers most RNs, LPNs and CNAs paid by the hour.</li>
+      <li><strong>You file jointly if you're married.</strong> Married filing separately gets nothing.</li>
+      <li><strong>You have a Social Security number</strong> valid for work, on the return.</li>
+      <li><strong>It's on your W-2.</strong> From 2026, you can't claim more than box 12 shows.</li>
+    </ul>
+    <p>You don't need to itemize. The limit is $12,500 a year, or $25,000 on a joint return. It shrinks by $100 for every $1,000 of income above $150,000 ($300,000 joint). At a $51 regular rate it takes about 490 overtime hours to reach $12,500.</p>
+    <p>VA and other federal nurses can be paid under different overtime rules, so ask HR what will be reported for you.</p>
+
+    <h2>How to claim it for 2026</h2>
+    <ol>
+      <li><strong>Find code TT in box 12</strong> of your W-2. It already shows only the deductible half.</li>
+      <li><strong>Compare it with your own records.</strong> Add up your overtime hours for the year and multiply by half of your regular rate. Our free <a href="{{ '/overtime-tracker-template' | relative_url }}">overtime tracker for Excel</a> does this week by week.</li>
+      <li><strong>Too low or missing?</strong> Ask payroll for a corrected W-2c. The IRS doesn't let you add the difference yourself.</li>
+      <li><strong>Enter it on Schedule 1-A</strong> of Form 1040. Tax software asks for the same number.</li>
+    </ol>
+    <p>The year goes by payday. Overtime you worked in late December 2026 but were paid for in January belongs to 2027.</p>
+
+    <h2>Is overtime still taxed on your paycheck?</h2>
+    <p>Yes. Your employer keeps withholding federal income tax from overtime, and you get the benefit when you file. If you'd rather see it in each paycheck, give your employer a new Form W-4 with the expected deduction in step 4(b).</p>
+    <p>Social Security and Medicare still come out of every overtime dollar. State income tax depends on your state: some follow the federal deduction and others don't, so check your state tax department.</p>
+
+    <h2>Questions</h2>
+    {% for item in site.data.no_tax_ot_faq %}
+    <p><strong>{{ item.q }}</strong><br>{{ item.a }}</p>
+    {% endfor %}
+
+    <p class="fine">Sources, checked December 20, 2026: <a href="https://www.irs.gov/pub/taxpros/fs-2026-13.pdf">IRS questions and answers on the overtime deduction, FS-2026-13</a>, <a href="https://www.law.cornell.edu/uscode/text/26/225">26 U.S. Code § 225</a>, <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill">IRS tax brackets for 2026</a>. General information, not tax advice. For your own return, ask a tax professional.</p>
+  </article>
+
+  <aside class="cta-band calc-cta">
+    <img src="{{ '/assets/img/icon.jpg' | relative_url }}" alt="Nursly app icon" width="72" height="72">
+    <h2>Keep your own record in 2027</h2>
+    <p>Enter your shifts once and Nursly keeps your hours, overtime and estimated pay together, so you have something to check your W-2 against.</p>
+    {% include app-store-button.html ct="t-no-tax-ot-end" %}
+  </aside>
+  <div class="calc-doc">{% include related.html %}</div>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  // Tax year 2026: standard deduction and upper limits of the 10, 12, 22, 24, 32 and 35% brackets.
+  var RATES = [.10, .12, .22, .24, .32, .35, .37];
+  var TAX = {
+    s: { std: 16100, cap: 12500, phase: 150000, tops: [12400, 50400, 105700, 201775, 256225, 640600] },
+    h: { std: 24150, cap: 12500, phase: 150000, tops: [17700, 67450, 105700, 201750, 256200, 640600] },
+    j: { std: 32200, cap: 25000, phase: 300000, tops: [24800, 100800, 211400, 403550, 512450, 768700] }
+  };
+  function num(id) { var v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : 0; }
+  function whole(v) { return '$' + Math.round(v).toLocaleString('en-US'); }
+  function tax(income, tops) {
+    var sum = 0, from = 0;
+    for (var i = 0; i < RATES.length; i++) {
+      var to = i < tops.length ? tops[i] : Infinity;
+      if (income > from) sum += (Math.min(income, to) - from) * RATES[i];
+      from = to;
+    }
+    return sum;
+  }
+  function calc() {
+    var rate = num('base') + num('diff'), hours = num('hours'), income = num('income');
+    var half = $('tt').value !== '' ? num('tt') : hours * rate * 0.5;
+    var t = TAX[$('status').value], note = '', ded = 0, save = 0;
+    $('oPay').textContent = whole(hours * rate * parseFloat($('mult').value));
+    if (!t) {
+      note = 'If you are married, you can only claim this deduction on a joint return.';
+    } else {
+      var less = Math.floor(Math.max(0, income - t.phase) / 1000) * 100;
+      ded = Math.max(0, Math.min(half, t.cap) - less);
+      var taxable = Math.max(0, income - t.std);
+      save = tax(taxable, t.tops) - tax(Math.max(0, taxable - ded), t.tops);
+      if (half > t.cap) note = 'Your qualifying overtime is ' + whole(half) + ', above the yearly limit of ' + whole(t.cap) + '. ';
+      if (less > 0 && half > 0) note += 'Your income is above ' + whole(t.phase) + ', so the deduction is ' + whole(Math.min(less, Math.min(half, t.cap))) + ' smaller.';
+      if (!note && $('mult').value === '2' && $('tt').value === '') note = 'With double time, only half of your regular rate counts for each overtime hour.';
+      if (!note && half > 0 && save === 0) note = 'At this income you may owe no federal income tax, so the deduction saves nothing.';
+    }
+    $('oDed').textContent = whole(ded);
+    $('oSave').textContent = whole(save);
+    $('oNote').textContent = note;
+    $('oNote').hidden = !note;
+  }
+  $('calc').addEventListener('input', calc);
+  $('calc').addEventListener('change', calc);
+  calc();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [{% for item in site.data.no_tax_ot_faq %}
+    {"@type": "Question", "name": {{ item.q | jsonify }}, "acceptedAnswer": {"@type": "Answer", "text": {{ item.a | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor %}
+  ]
+}
+</script>

@@ -1,0 +1,15 @@
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;-webkit-font-smoothing:antialiased;background:transparent}
+.ph{width:400px;height:866px;border-radius:66px;background:#000;border:11px solid #17181c;box-shadow:0 0 0 2px #55575f,0 50px 90px -30px rgba(40,52,140,.55);overflow:hidden;position:relative}
+.ph>img{width:100%;display:block}
+.cal{background:#000;height:100%;color:#fff;position:relative}
+.isl{position:absolute;left:50%;top:13px;width:112px;height:32px;margin-left:-56px;background:#000;border-radius:20px;z-index:2}
+.st{display:flex;justify-content:space-between;padding:19px 30px 0 40px;font-size:15px;font-weight:600}
+.m{display:flex;justify-content:space-between;align-items:center;padding:34px 20px 14px;font-size:27px;font-weight:700;letter-spacing:-.02em}
+.m i{width:36px;height:36px;border-radius:50%;background:#232325;display:grid;place-items:center}
+.gr{margin:0 5px;border-radius:24px;background:linear-gradient(90deg,#242426 14.28%,#1c1c1e 14.28% 85.72%,#242426 85.72%);height:700px;overflow:hidden}
+.w{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}.w.h{color:#77787f;font-size:11px;font-weight:600;padding:13px 0 11px}
+.w.d{height:101px;border-top:1px solid rgba(255,255,255,.07);padding-top:10px;font-size:15px;font-weight:500}
+.c{display:block;margin:6px 3px 0;border-radius:8px;overflow:hidden;font-size:8.6px;font-weight:700;line-height:17px;white-space:nowrap}
+.c b{display:block;height:17px;display:grid;place-items:center}.c b svg{width:11px;height:11px;fill:#fff}
+.D b{background:#ffb340}.D{background:#5e4520}.N b{background:#a08cff}.N{background:#3b3363}.O b{background:#ff6561}.O{background:#5e2b2c}.P b{background:#30d158}.P{background:#1b4c28}.F b{background:#8e8e93}.F{background:#3a3a3c}.E b{background:#64d2ff}.E{background:#274a58}
+.fab{position:absolute;right:20px;bottom:44px;width:58px;height:58px;border-radius:50%;background:#6e80f7;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.4)}

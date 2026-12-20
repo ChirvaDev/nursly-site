@@ -4,6 +4,8 @@ description: "How the Pitman (2-2-3) schedule works for nurses: the 14-day patte
 search_keywords: "pitman 2-2-3 rotation 12 hour shifts every other weekend off overtime dupont 4 on 4 off schedule"
 image: /assets/blog/pitman-schedule/cover.jpg
 cover: true
+thumb: /assets/blog/pitman-schedule/thumb
+thumb_alt: "Paper calendar with shifts marked in two highlighter colors on a wooden table"
 topic: schedules
 ---
 
@@ -38,7 +40,7 @@ Many units keep each team on fixed days or fixed nights. Others rotate between d
 
 ## Pitman and overtime
 
-A 42-hour average doesn't mean 42 hours every week. In the US, overtime is usually counted per 7-day pay week, and with Pitman most pay weeks alternate between **36 hours and 48 hours**. For example, with a Sunday-to-Saturday pay week and the cycle starting on a Monday, you work 3 shifts one week and 4 the next.
+A 42-hour average doesn't mean 42 hours every week. In the US, [nurse overtime]({{ '/guides/do-nurses-get-overtime/' | relative_url }}) is usually counted per 7-day pay week, and with Pitman most pay weeks alternate between **36 hours and 48 hours**. For example, with a Sunday-to-Saturday pay week and the cycle starting on a Monday, you work 3 shifts one week and 4 the next.
 
 {% include figure.html src="/assets/blog/pitman-schedule/hours" w=1280 h=660 alt="Six Pitman pay weeks alternating 36 and 48 hours, with 8 overtime hours above the 40-hour line every other week" caption="Pay weeks alternate between 36 and 48 hours. The darker part is overtime." %}
 

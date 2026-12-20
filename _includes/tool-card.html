@@ -1,0 +1,26 @@
+{%- comment -%}Card for a free tool or template (entries from _data/tools.yml / templates.yml). Usage: {% include tool-card.html t=t %}
+Templates with `pages` (two names in assets/img/templates/sm) show both PDF pages fanned out on top; tools with `photo` (name in assets/img/tools, made by _tools/make_tool_photos.py) show a photo strip; others show the icon.{%- endcomment -%}
+{%- if include.t.pages or include.t.photo -%}
+<a class="tool has-fan" href="{{ include.t.url | relative_url }}">
+  <span class="tool-fan{% if include.t.photo %} is-photo{% endif %}" aria-hidden="true">
+    {%- if include.t.photo %}
+    <picture><source type="image/webp" srcset="{{ '/assets/img/tools/' | append: include.t.photo | append: '.webp' | relative_url }}"><img src="{{ '/assets/img/tools/' | append: include.t.photo | append: '.jpg' | relative_url }}" alt="" width="800" height="330" loading="lazy" decoding="async"></picture>
+    {%- endif %}
+    {%- for pg in include.t.pages limit: 2 %}
+    <picture><source type="image/webp" srcset="{{ '/assets/img/templates/sm/' | append: pg | append: '.webp' | relative_url }}"><img src="{{ '/assets/img/templates/sm/' | append: pg | append: '.jpg' | relative_url }}" alt="" width="480" height="371" loading="lazy" decoding="async"></picture>
+    {%- endfor %}
+  </span>
+  <span class="tool-body">
+    <h3>{{ include.t.title | replace: "&", "&amp;" }}</h3>
+    <p>{{ include.t.desc }}</p>
+    <span class="tool-go">{{ include.t.go }} →</span>
+  </span>
+</a>
+{%- else -%}
+<a class="tool" href="{{ include.t.url | relative_url }}">
+  <span class="tool-ic"><svg viewBox="0 0 24 24" aria-hidden="true">{{ include.t.icon }}</svg></span>
+  <h3>{{ include.t.title | replace: "&", "&amp;" }}</h3>
+  <p>{{ include.t.desc }}</p>
+  <span class="tool-go">{{ include.t.go }} →</span>
+</a>
+{%- endif -%}

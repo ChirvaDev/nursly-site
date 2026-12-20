@@ -5,6 +5,8 @@ search_keywords: "4 on 4 off 4on4off 4-on-4-off 12 hour shifts 8 day rotation fo
 topic: schedules
 image: /assets/blog/4-on-4-off-schedule/cover.jpg
 cover: true
+thumb: /assets/blog/4-on-4-off-schedule/thumb
+thumb_alt: "Folded scrubs and a weekend backpack on a bench by the door on a day off"
 cta_title: "Never lose track of your 4 on 4 off days"
 cta_text: "Build the cycle once in Nursly and every shift lands in your calendar, with pay and overtime worked out. Your first 10 shifts are free."
 ---

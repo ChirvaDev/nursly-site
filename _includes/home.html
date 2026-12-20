@@ -1,0 +1,166 @@
+{%- comment -%}Same markup for every language. L and t (site.data.i18n[L]) are set here because includes run before the layout.{%- endcomment -%}
+{%- assign L = page.lang | default: "en" -%}{%- assign t = site.data.i18n[L] -%}{%- assign pre = L | append: "-" -%}{%- if L == "en" -%}{%- assign pre = "" -%}{%- endif -%}
+{%- assign faq = t.faq | default: site.data.faq -%}
+<main class="home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">{{ t.home.eyebrow | escape }}</p>
+        <h1><span class="h1-a">{{ t.home.h1a }}</span> <span class="grad">{{ t.home.h1b }}</span></h1>
+        <p class="lead">{{ t.home.lead }}</p>
+        <div class="hero-cta">
+          {% assign c = pre | append: "home-hero" %}{% include app-store-button.html ct=c %}
+        </div>
+        {%- if t.home.note %}
+        <p class="app-note">{{ t.home.note }}</p>
+        {%- endif %}
+      </div>
+      <div class="hero-visual">
+        <picture>
+          <source type="image/webp"
+                  srcset="{{ '/assets/img/hero-760.webp' | relative_url }} 760w, {{ '/assets/img/hero-1280.webp' | relative_url }} 1280w"
+                  sizes="(min-width: 900px) 940px, 112vw">
+          <img src="{{ '/assets/img/hero-760.png' | relative_url }}"
+               srcset="{{ '/assets/img/hero-760.png' | relative_url }} 760w, {{ '/assets/img/hero-1280.png' | relative_url }} 1280w"
+               sizes="(min-width: 900px) 940px, 112vw"
+               alt="{{ t.home.hero_alt | escape }}" width="1280" height="1024" fetchpriority="high">
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO IT'S FOR (strip under hero) -->
+  <section class="wrap">
+    <ul class="pills pills-full">
+      {%- for x in t.home.pills %}
+      <li><img src="{{ '/assets/img/audience/' | append: x.i | append: '.webp?v=2' | relative_url }}" alt="" width="36" height="36" loading="lazy" decoding="async">{{ x.t | escape }}</li>
+      {%- endfor %}
+    </ul>
+    <ul class="pills pills-short">
+      {%- for x in t.home.pills_short %}
+      <li><img src="{{ '/assets/img/audience/' | append: x.i | append: '.webp?v=2' | relative_url }}" alt="" width="36" height="36" loading="lazy" decoding="async">{{ x.t | escape }}</li>
+      {%- if forloop.index == 3 %}<li class="brk" role="presentation"></li>{% endif %}
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <!-- EVERYTHING YOU NEED (Framer block) -->
+  <section class="section reveal" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{{ t.home.feat_h }}</h2>
+        <p>{{ t.home.feat_p }}</p>
+      </div>
+      <div class="fcards">
+        <article class="fcard">
+          <div class="fcard-media"><picture><source type="image/webp" srcset="{{ '/assets/img/landing1.webp' | relative_url }}"><img src="{{ '/assets/img/landing1.jpg' | relative_url }}" alt="{{ t.home.f1.alt | escape }}" width="780" height="692" loading="lazy"></picture></div>
+          <h3>{{ t.home.f1.h }}</h3>
+          <p>{{ t.home.f1.p }}</p>
+        </article>
+        <article class="fcard">
+          <div class="fcard-media"><picture><source type="image/webp" srcset="{{ '/assets/img/landing2.webp' | relative_url }}"><img src="{{ '/assets/img/landing2.jpg' | relative_url }}" alt="{{ t.home.f2.alt | escape }}" width="780" height="692" loading="lazy"></picture></div>
+          <h3>{{ t.home.f2.h }}</h3>
+          <p>{{ t.home.f2.p }}</p>
+        </article>
+        <article class="fcard">
+          <div class="fcard-media"><picture><source type="image/webp" srcset="{{ '/assets/img/landing4.webp?v=2' | relative_url }}"><img src="{{ '/assets/img/landing4.jpg?v=2' | relative_url }}" alt="{{ t.home.f3.alt | escape }}" width="780" height="692" loading="lazy"></picture></div>
+          <h3>{{ t.home.f3.h }}</h3>
+          <p>{{ t.home.f3.p }}</p>
+          <p class="fcard-note">{{ t.home.f3.note }}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FREE TOOLS -->
+  <section class="section reveal">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{{ t.home.tools_h }}</h2>
+        <p>{{ t.home.tools_p }}</p>
+      </div>
+      <div class="tool-grid">
+        {%- assign all_free = site.data.templates | concat: site.data.tools %}
+        {%- for tl in all_free limit: 3 %}
+        {% include tool-card.html t=tl %}
+        {%- endfor %}
+      </div>
+      <p class="tool-more"><a href="{{ '/guides/' | relative_url }}">{{ t.home.tools_all | escape }} →</a></p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap narrow">
+      <div class="section-head"><h2>{{ t.home.faq_h }}</h2></div>
+      <div class="faq">
+        {% for item in faq %}
+        <details>
+          <summary>{{ item.q }}</summary>
+          <p>{{ item.a }}</p>
+        </details>
+        {% endfor %}
+      </div>
+      <p class="faq-more">{{ t.home.faq_more }} <a href="{{ t.prefix | append: '/support' | relative_url }}">{{ t.home.faq_link }}</a></p>
+    </div>
+  </section>
+
+  {% if site.posts.size > 0 and L == "en" %}
+  <!-- GUIDES -->
+  <section class="section">
+    <div class="wrap narrow">
+      <div class="section-head"><h2>Guides for nurses</h2></div>
+      {% include post-list.html limit=3 %}
+      <p class="faq-more"><a href="{{ '/guides/' | relative_url }}">All guides &amp; tools →</a></p>
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- FINAL CTA -->
+  <section class="section reveal">
+    <div class="wrap">
+      <div class="cta-band">
+        <div class="cta-icon"><img src="{{ '/assets/img/icon.jpg' | relative_url }}" alt="Nursly app icon" width="88" height="88"></div>
+        <h2>{{ t.home.cta_h }}</h2>
+        <p>{{ t.home.cta_p }}</p>
+        {% assign c = pre | append: "home-cta" %}{% assign q = "qr-" | append: pre | append: "cta" %}{% include app-store-button.html ct=c qr=q %}
+      </div>
+    </div>
+  </section>
+
+</main>
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('js-reveal');
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function (el) { io.observe(el); });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "{{ t.html }}",
+  "mainEntity": [{% for item in faq %}
+    {"@type": "Question", "name": {{ item.q | jsonify }}, "acceptedAnswer": {"@type": "Answer", "text": {{ item.a | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor %}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Nursly",
+  "operatingSystem": "iOS",
+  "applicationCategory": "ProductivityApplication",
+  "url": "{{ site.url }}{{ t.prefix }}/",
+  "inLanguage": "{{ t.html }}",
+  "downloadUrl": "https://apps.apple.com/app/id{{ site.app_store_id }}",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+}
+</script>

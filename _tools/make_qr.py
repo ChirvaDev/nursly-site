@@ -7,7 +7,8 @@ shows scans per placement. Re-run after changing app_store_id or app_store_pt:
 import pathlib, re, segno
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PLACES = ["qr-hero", "qr-cta", "qr-calculator", "qr-schedule", "qr-template", "qr-pricing", "qr-about", "qr-guide"]
+PLACES = ["qr-hero", "qr-cta", "qr-calculator", "qr-night-diff", "qr-schedule", "qr-template", "qr-no-tax-ot", "qr-ot-tracker", "qr-pricing", "qr-about", "qr-guide"]
+PLACES += [f"qr-{lang}-{place}" for lang in ("de", "es", "it") for place in ("hero", "cta", "pricing")]
 
 config = (ROOT / "_config.yml").read_text()
 app_id = re.search(r'^app_store_id:\s*"(\d+)"', config, re.M).group(1)

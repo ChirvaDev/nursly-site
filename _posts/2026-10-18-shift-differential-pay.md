@@ -4,6 +4,8 @@ description: "What shift differential pay is, how night, evening and weekend dif
 search_keywords: "differential night weekend evening holiday premium pay overtime regular rate flsa unsocial hours penalty rates shift premium"
 image: /assets/blog/shift-differential-pay/cover.jpg
 cover: true
+thumb: /assets/blog/shift-differential-pay/thumb
+thumb_alt: "Healthcare worker arriving at a hospital entrance for a night shift"
 topic: pay
 ---
 
@@ -16,7 +18,7 @@ Employers pay differentials in one of two ways:
 - **A flat amount per hour.** For example, $4 an hour extra for night shifts. Your rate on a night shift becomes base + $4.
 - **A percentage of your base rate.** For example, 10% extra for nights. On a $40 base rate, that's $4 an hour, so you earn $44.
 
-The amounts are set by your employer, union contract or (outside the US) your award or pay agreement. They vary widely between hospitals, so the figures in this guide are examples only — check your contract or ask payroll for your real ones.
+The amounts are set by your employer, union contract or (outside the US) your award or pay agreement. They vary widely between hospitals, so the figures in this guide are examples only — check your contract or ask payroll for your real ones. To compare, see [real night differentials from hospital contracts]({{ '/nurse-night-shift-differential' | relative_url }}).
 
 ## The most common types of differential
 
@@ -25,7 +27,7 @@ The amounts are set by your employer, union contract or (outside the US) your aw
 | Night | Hours or shifts overnight, often from around 11 pm to 7 am | +$4/hr or +10% |
 | Evening | Hours in the late afternoon and evening, often from around 3 pm to 11 pm | +$2/hr or +5% |
 | Weekend | Shifts on Saturday and Sunday (some hospitals start the weekend Friday night) | +$3/hr or +7.5% |
-| Holiday | Recognized holidays — often paid as a multiplier, such as 1.5× | 1.5× your rate |
+| [Holiday]({{ '/guides/holiday-pay-for-nurses/' | relative_url }}) | Recognized holidays — often paid as a multiplier, such as 1.5× | 1.5× your rate |
 
 Some employers also pay extra for charge nurse duties, precepting, certifications or being on call. Those work differently from shift differentials, but they add to your hourly earnings in a similar way.
 
@@ -75,6 +77,6 @@ You can run your own numbers with the free [nurse overtime and shift differentia
 
 Doing this every pay period gets tedious. In **Nursly**, you enter your base rate and differentials once — night, evening and weekend differentials, holiday multiplier, overtime threshold and estimated tax — and every shift you add shows what it earns, including overtime. Weekend shifts are detected from the date, and evening differentials are counted for the hours you work between 3 pm and 11 pm.
 
-{% include figure.html src="/assets/blog/shift-differential-pay/app" w=1280 h=872 alt="Nursly shift history on iPhone: a day shift earning $262.50 and a night shift earning $462.88" caption="In Nursly, each shift shows its pay with your differentials already applied." %}
+{% include figure.html src="/assets/blog/shift-differential-pay/app" w=1280 h=872 alt="Nursly pay screen on iPhone: monthly take-home pay, weekly hours and 8 hours of overtime this week" caption="In Nursly, your month adds up with differentials and overtime already applied." %}
 
 If your hospital pays a flat amount, convert it to a percentage of your base rate when you enter it in Nursly: $4 on a $40 base rate is 10%.

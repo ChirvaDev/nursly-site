@@ -1,0 +1,17 @@
+# Free templates — one place for the Guides hub, homepage, 404, footer and "Related" blocks.
+# Order = Search Console clicks, best first. pages = two page previews in assets/img/templates/sm (.webp + .jpg, 480 px wide).
+- title: "Nurse schedule template"
+  short: "Printable schedule template"
+  pages: ["calendar-2027-month", "blank-month"]
+  url: /nurse-shift-schedule-template
+  desc: "Free 2027 shift calendar and blank month in PDF, plus Excel with pay."
+  go: "Download PDF or Excel"
+  icon: '<path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="2.5"/><path d="M7 14.5h10v6H7z"/>'
+
+- title: "Overtime tracker template"
+  short: "Overtime tracker (Excel)"
+  pages: ["overtime-excel", "overtime-log"]
+  url: /overtime-tracker-template
+  desc: "Excel tracker and printable log to check overtime against your pay stub."
+  go: "Download Excel or PDF"
+  icon: '<rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M4 9h16M4 14.5h16M10 9v11.5"/>'

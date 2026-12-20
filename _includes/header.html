@@ -1,35 +1,68 @@
+{%- comment -%}L and t are set by the layout. Pages with alt_key + alt_path exist in every language; the rest are English only,
+so the language menu sends other languages to their home page.{%- endcomment -%}
+{%- assign home = t.prefix | append: "/" -%}
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/icon.jpg' | relative_url }}" alt="Nursly logo" width="32" height="32">{{ site.title }}</a>
+    <a class="brand" href="{{ home | relative_url }}"><img src="{{ '/assets/img/icon.jpg' | relative_url }}" alt="Nursly logo" width="32" height="32">{{ site.title }}</a>
     <nav class="nav" aria-label="Main">
-      <a href="{{ '/#features' | relative_url }}">Features</a>
-      <a href="{{ '/pricing' | relative_url }}"{% if page.url == '/pricing' %} aria-current="page"{% endif %}>Pricing</a>
-      <a href="{{ '/guides/' | relative_url }}"{% if page.url contains '/guides/' %} aria-current="page"{% endif %}>Guides</a>
-      <a href="{{ '/about' | relative_url }}"{% if page.url == '/about' %} aria-current="page"{% endif %}>About</a>
-      <a href="{{ '/support' | relative_url }}"{% if page.url == '/support' %} aria-current="page"{% endif %}>Support</a>
+      <a href="{{ home | append: '#features' | relative_url }}">{{ t.nav.features | escape }}</a>
+      <a href="{{ t.prefix | append: '/pricing' | relative_url }}"{% if page.alt_key == 'pricing' %} aria-current="page"{% endif %}>{{ t.nav.pricing | escape }}</a>
+      <a href="{{ '/guides/' | relative_url }}"{% if page.url contains '/guides/' or page.ct_key contains 't-' %} aria-current="page"{% endif %}>{{ t.nav.guides | escape }}</a>
+      <a href="{{ '/about' | relative_url }}"{% if page.url == '/about' %} aria-current="page"{% endif %}>{{ t.nav.about | escape }}</a>
+      <a href="{{ t.prefix | append: '/support' | relative_url }}"{% if page.alt_key == 'support' %} aria-current="page"{% endif %}>{{ t.nav.support | escape }}</a>
     </nav>
     <div class="header-actions">
-      <button type="button" class="search-btn" id="searchOpen" aria-label="Search the site" title="Search (/)">
+      <details class="lang-menu">
+        <summary aria-label="{{ t.nav.language }}: {{ t.name }}" title="{{ t.nav.language }}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+          <span>{{ t.short }}</span>
+        </summary>
+        <div class="lang-panel">
+          {%- for lang in site.data.i18n %}
+          {%- if page.alt_key %}{% assign lhref = lang[1].prefix | append: page.alt_path %}{% elsif lang[0] == L %}{% assign lhref = page.url %}{% else %}{% assign lhref = lang[1].prefix | append: "/" %}{% endif %}
+          <a href="{{ lhref | relative_url }}" hreflang="{{ lang[0] }}" lang="{{ lang[1].html }}" data-lang="{{ lang[0] }}"{% if lang[0] == L %} aria-current="true"{% endif %}>{{ lang[1].name }}</a>
+          {%- endfor %}
+        </div>
+      </details>
+      <button type="button" class="search-btn" id="searchOpen" aria-label="{{ t.nav.search }}" title="{{ t.nav.search }} (/)">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       </button>
       {%- if site.app_store_id and site.app_store_id != "" %}
       {%- capture ctk %}{% include ct-key.html %}{% endcapture %}{% assign header_ct = ctk | append: "-header" %}
-      <a class="btn btn-sm" href="{% include app-store-url.html ct=header_ct %}">Download</a>
+      <a class="btn btn-sm" href="{% include app-store-url.html ct=header_ct %}">{{ t.nav.download }}</a>
       {%- else %}
       <span class="btn btn-sm btn-soon" aria-disabled="true">Coming soon</span>
       {%- endif %}
       <details class="menu">
-        <summary aria-label="Menu"><span></span><span></span></summary>
+        <summary aria-label="{{ t.nav.menu }}"><span></span><span></span></summary>
         <nav class="menu-panel" aria-label="Mobile">
-          <a href="{{ '/#features' | relative_url }}">Features</a>
-          <a href="{{ '/pricing' | relative_url }}"{% if page.url == '/pricing' %} aria-current="page"{% endif %}>Pricing</a>
-          <a href="{{ '/guides/' | relative_url }}">Guides</a>
-          <a href="{{ '/about' | relative_url }}">About</a>
-          <a href="{{ '/support' | relative_url }}">Support</a>
-          <a href="{{ '/privacy' | relative_url }}">Privacy Policy</a>
-          <a href="{{ '/terms' | relative_url }}">Terms of Use</a>
+          <a href="{{ home | append: '#features' | relative_url }}">{{ t.nav.features | escape }}</a>
+          <a href="{{ t.prefix | append: '/pricing' | relative_url }}"{% if page.alt_key == 'pricing' %} aria-current="page"{% endif %}>{{ t.nav.pricing | escape }}</a>
+          <a href="{{ '/guides/' | relative_url }}">{{ t.nav.guides | escape }}</a>
+          <a href="{{ '/about' | relative_url }}">{{ t.nav.about | escape }}</a>
+          <a href="{{ t.prefix | append: '/support' | relative_url }}">{{ t.nav.support | escape }}</a>
+          <a href="{{ '/privacy' | relative_url }}">{{ t.nav.privacy | escape }}</a>
+          <a href="{{ '/terms' | relative_url }}">{{ t.nav.terms | escape }}</a>
         </nav>
       </details>
     </div>
   </div>
 </header>
+{%- if page.alt_key and L == "en" %}
+<p class="lang-offer" id="langOffer" hidden><a href="#" data-lang=""></a><button type="button" aria-label="Close">×</button></p>
+<script>
+/* Offers the page in the visitor's language with a small bar. No automatic redirect: Google and visitors keep the URL they opened. */
+(function () {
+  var KEY = 'nursly-lang', bar = document.getElementById('langOffer'), a = bar.querySelector('a');
+  var langs = { {% for lang in site.data.i18n %}{% unless lang[0] == "en" %}{{ lang[0] | jsonify }}: [{{ lang[1].prefix | append: page.alt_path | jsonify }}, {{ lang[1].offer | jsonify }}]{% unless forloop.last %}, {% endunless %}{% endunless %}{% endfor %} };
+  function save(v) { try { localStorage.setItem(KEY, v); } catch (_) {} }
+  document.addEventListener('click', function (e) { var l = e.target.closest && e.target.closest('a[data-lang]'); if (l) save(l.getAttribute('data-lang')); });
+  bar.querySelector('button').addEventListener('click', function () { save('en'); bar.hidden = true; });
+  var chosen = null; try { chosen = localStorage.getItem(KEY); } catch (_) {}
+  if (chosen === 'en') return;
+  var c = chosen || String((navigator.languages && navigator.languages[0]) || navigator.language || 'en').slice(0, 2).toLowerCase();
+  if (!langs[c]) return;
+  a.href = langs[c][0]; a.lang = c; a.textContent = langs[c][1] + ' →'; a.setAttribute('data-lang', c); bar.hidden = false;
+})();
+</script>
+{%- endif %}

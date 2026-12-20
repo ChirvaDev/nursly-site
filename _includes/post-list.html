@@ -2,10 +2,17 @@
   {% assign posts = site.posts %}{% if include.limit %}{% assign posts = site.posts | slice: 0, include.limit %}{% endif %}
   {% for post in posts %}
   <li>
-    <a href="{{ post.url | relative_url }}">
-      <h3>{{ post.title }}</h3>
-      {% if post.description %}<p>{{ post.description }}</p>{% endif %}
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%B %-d, %Y' }}</time>
+    <a href="{{ post.url | relative_url }}"{% if post.thumb or post.cover %} class="has-img"{% endif %}>
+      {%- if post.thumb %}
+      <picture class="post-list-img"><source type="image/webp" srcset="{{ post.thumb | append: '.webp' | relative_url }}"><img src="{{ post.thumb | append: '.jpg' | relative_url }}" alt="" width="1200" height="600" loading="lazy" decoding="async"></picture>
+      {%- elsif post.cover %}
+      <span class="post-list-img"><img src="{{ post.image | relative_url }}" alt="" width="1200" height="630" loading="lazy" decoding="async"></span>
+      {%- endif %}
+      <div class="post-list-body">
+        <h3>{{ post.title }}</h3>
+        {% if post.description %}<p>{{ post.description }}</p>{% endif %}
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%B %-d, %Y' }}</time>
+      </div>
     </a>
   </li>
   {% endfor %}

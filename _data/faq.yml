@@ -4,9 +4,11 @@
 - q: How does Nursly calculate my pay?
   a: Set your hourly rate once, plus your night and weekend differentials, holiday multiplier and overtime rules. Nursly applies them to every shift — overtime includes your differentials, just like on a real paycheck — and shows your gross pay, an estimated tax and your net take-home.
 - q: Will the shift alarm work in Silent Mode?
-  a: Yes. On iOS 26.1 and later, the shift alarm uses Apple's AlarmKit, so it rings through Silent Mode and Do Not Disturb. Choose how early it wakes you (30 minutes to 3 hours before a shift) and your snooze length.
+  a: Yes. On iOS 26.1 and later, the shift alarm uses Apple's AlarmKit, so it rings through Silent Mode and Do Not Disturb. Choose how early it wakes you (from 15 minutes to 8 hours before a shift) and your snooze length.
 - q: Can I share my schedule with my family?
-  a: Yes. With Nursly Pro you can sync your shifts to Apple Calendar, share your schedule with family and friends, and export a professional PDF report for payroll.
+  a: Yes. With Nursly Pro you can sync your shifts to Apple Calendar, share your schedule with family and friends, and export a PDF report for payroll.
+- q: Is Nursly free?
+  a: Nursly is free to download and your first 10 shifts are free, with pay rates, the shift alarm and widgets included. Nursly Pro adds unlimited shifts, weekly charts, PDF reports, calendar sync and sharing.
 - q: Where is my shift data stored?
   a: Your shift calendar and earnings history are stored on your iPhone — there is no account to create. To improve the app we collect pseudonymous usage analytics, such as which features are used and your answers during onboarding. See our Privacy Policy for the full details.
 - q: Does Nursly work for nurses in the UK, Canada and Australia?

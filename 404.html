@@ -10,13 +10,9 @@ sitemap: false
     <p>The page you're looking for doesn't exist or has moved. Try one of these instead:</p>
   </header>
   <div class="tool-grid">
-    {%- for t in site.data.tools %}
-    <a class="tool" href="{{ t.url | relative_url }}">
-      <span class="tool-ic"><svg viewBox="0 0 24 24" aria-hidden="true">{{ t.icon }}</svg></span>
-      <h3>{{ t.title | replace: "&", "&amp;" }}</h3>
-      <p>{{ t.desc }}</p>
-      <span class="tool-go">{{ t.go }} →</span>
-    </a>
+    {%- assign all_free = site.data.templates | concat: site.data.tools %}
+    {%- for t in all_free %}
+    {% include tool-card.html t=t %}
     {%- endfor %}
   </div>
   <p class="faq-more"><a href="{{ '/guides/' | relative_url }}">Browse all guides →</a> · <a href="{{ '/' | relative_url }}">Home page</a></p>

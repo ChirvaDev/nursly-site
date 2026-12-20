@@ -1,39 +1,92 @@
 ---
 layout: default
-title: About
-description: Nursly is an iPhone shift calendar and pay tracker for nurses and healthcare shift workers in the US, Canada, the UK and Australia.
+title: "About Nursly: Shift Calendar & Pay App for Nurses"
+description: "Nursly in one page: an iPhone shift calendar and pay tracker for nurses. What it does, what's free, what Pro adds, privacy, and what it doesn't do."
 permalink: /about
-search_title: "About Nursly"
+last_modified_at: 2026-12-20
+search_title: "About Nursly: features, free vs Pro, limits"
 search_type: Page
-search_keywords: "about who story mission"
+search_keywords: "about nursly app facts features free pro who is it for privacy iphone ipad android excel alarm widget rotation"
 ---
-<main class="home">
-  <section class="section page-top">
-    <div class="wrap">
-      <div class="about">
-        <div class="about-head">
-          <p class="eyebrow">About Nursly</p>
-          <h1>A shift calendar that understands nursing pay.</h1>
-        </div>
-        <div class="about-body">
-          <p>Nursly is an iPhone app for nurses and healthcare shift workers. It brings two things that usually live in different places — your shift schedule and your paycheck — into one simple app.</p>
-          <p>Most calendars only tell you <em>when</em> you work. Nursly also tells you <em>what each shift is worth</em>. Enter your hourly rate once, add your night and weekend differentials, holiday pay and overtime rules, and Nursly works out your gross pay, an estimated tax and your net take-home after every shift. Overtime is calculated with your differentials included, the way it appears on a real paycheck.</p>
-          <p>It's built for the way shift work actually happens: 8- and 12-hour days and nights, per diem and on-call, PRN, agency and bank shifts, rotating schedules and travel contracts. Add a shift in two taps from a template, repeat a whole rotation weeks ahead, and keep notes on the unit or ward you covered.</p>
-          <p>Nursly also helps around the shift itself. The Shift Alarm wakes you up before every shift and rings through Silent Mode and Do Not Disturb on iOS 26.1 and later. Widgets put your next shift on your Home and Lock Screen, and you can share your schedule with family or export a PDF report for payroll.</p>
-          <p>Whether you're an RN, LPN, CNA, midwife or healthcare assistant — in the US, Canada, the UK or Australia — Nursly works with your currency and your rota. There's no account to create: your shifts and earnings stay on your iPhone.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+{%- assign f = site.data.app_facts -%}
+<main class="wrap doc post">
+  <article>
+    <h1>About Nursly</h1>
+    <p class="updated">Facts checked {{ f.checked }}</p>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="cta-band">
-        <img src="{{ '/assets/img/icon.jpg' | relative_url }}" alt="Nursly app icon" width="88" height="88">
-        <h2>Your time is valuable. Stop wasting it on math.</h2>
-        <p>Download Nursly and add your first 10 shifts for free.</p>
-        {% include app-store-button.html ct="about-cta" qr="qr-about" %}
-      </div>
+    <div class="card"><p><strong>Nursly is a shift calendar and pay tracker for iPhone, made for nurses and healthcare shift workers.</strong> You add your shifts, and it shows your hours, overtime and estimated pay with night, evening, weekend and holiday rates included. It also wakes you up before a shift. There is no account to create.</p></div>
+
+    <h2>Quick facts</h2>
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">What it is</th><td>Personal shift calendar + pay tracker + shift alarm</td></tr>
+        <tr><th scope="row">Made for</th><td>RNs, LPNs, CNAs, midwives, healthcare assistants, travel, agency and per diem staff</td></tr>
+        <tr><th scope="row">Platforms</th><td>{{ f.platforms }} ({{ f.min_ios }}). No Android or web version</td></tr>
+        <tr><th scope="row">App languages</th><td>{{ f.app_languages }}</td></tr>
+        <tr><th scope="row">Price</th><td>{{ f.price_free }}. Nursly Pro: {{ f.pro_plans }}. <a href="{{ '/pricing' | relative_url }}">Free vs Pro</a></td></tr>
+        <tr><th scope="row">Account</th><td>None. No sign-up, email or password</td></tr>
+        <tr><th scope="row">Where shifts live</th><td>On your iPhone, included in your normal iPhone backup</td></tr>
+        <tr><th scope="row">Shift alarm</th><td>{{ f.alarm }}</td></tr>
+        <tr><th scope="row">Rotations</th><td>{{ f.rotations }}</td></tr>
+      </tbody>
+    </table>
+
+    {% include figure.html src="/assets/blog/about/app" w=1280 h=872 alt="Nursly on iPhone: a month of day, night and on-call shifts next to the monthly pay screen with weekly hours and overtime" caption="Your month of shifts, and what it pays." %}
+
+    <h2>What Nursly does</h2>
+    <ul>
+      <li><strong>Shifts:</strong> day, night, per diem, on-call and your own shift types. Add one in two taps, or fill in a whole month by tapping days.</li>
+      <li><strong>Rotations:</strong> build a cycle such as 4 on 4 off once and fill weeks ahead.</li>
+      <li><strong>Pay:</strong> night, evening and weekend differentials, charge nurse pay, holiday rates and weekly overtime on your full rate, plus an estimated tax.</li>
+      <li><strong>Payday:</strong> see your next payday and what it should bring.</li>
+      <li><strong>Alarm and reminders:</strong> a real alarm before each shift, plus notifications.</li>
+      <li><strong>Widgets:</strong> your next shift on the Home and Lock Screen.</li>
+    </ul>
+
+    <h2>What's free and what's Pro</h2>
+    <table class="facts">
+      <thead><tr><th>Free</th><th>Nursly Pro</th></tr></thead>
+      <tbody>
+        <tr><td>Your first 10 shifts in total, pay rates and differentials, alarm, reminders, widgets and custom shift types</td><td>Unlimited shifts, weekly hours and overtime charts, payday notification, PDF reports, Apple Calendar sync and schedule sharing</td></tr>
+      </tbody>
+    </table>
+
+    <h2>What Nursly doesn't do</h2>
+    <p>Better to know before you download:</p>
+    <ul>
+      <li><strong>It isn't your hospital's scheduling system.</strong> You enter your own shifts; managers can't publish a schedule in it, and you can't swap shifts with coworkers there.</li>
+      <li><strong>It isn't payroll.</strong> Pay and tax are estimates to check your pay stub against.</li>
+      <li><strong>Overtime is weekly.</strong> Daily overtime (as in California) and the 8/80 system aren't calculated automatically.</li>
+      <li><strong>No Android version</strong> and no sync between devices through an account.</li>
+    </ul>
+
+    <h2>Free tools from Nursly</h2>
+    <p>Not ready for an app? Print the <a href="{{ '/nurse-shift-schedule-template' | relative_url }}">nurse shift schedule template</a>, build a rotation with the <a href="{{ '/12-hour-shift-schedule' | relative_url }}">12-hour schedule generator</a>, work out a week with the <a href="{{ '/nurse-overtime-calculator' | relative_url }}">overtime calculator</a>, or compare <a href="{{ '/nurse-night-shift-differential' | relative_url }}">real night differentials</a>. Still choosing? See <a href="{{ '/guides/best-shift-calendar-app-for-nurses/' | relative_url }}">shift calendar apps for nurses compared</a>.</p>
+
+    <h2>Privacy and contact</h2>
+    <p>Your shifts and earnings stay on your iPhone. The app collects pseudonymous usage analytics, such as which features are used; the <a href="{{ '/privacy' | relative_url }}">Privacy Policy</a> has the details. Questions or press: <a href="mailto:{{ site.email }}">{{ site.email }}</a>. Help: <a href="{{ '/support' | relative_url }}">Support</a>.</p>
+  </article>
+
+  <aside class="card cta">
+    <img src="{{ '/assets/img/icon.jpg' | relative_url }}" alt="Nursly app icon">
+    <div>
+      <p><strong>Try Nursly</strong><br>Your first 10 shifts are free. No account.</p>
+      {% include app-store-button.html ct="about-cta" qr="qr-about" %}
     </div>
-  </section>
+  </aside>
 </main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Nursly",
+  "description": "Shift calendar and pay tracker for nurses and healthcare shift workers.",
+  "operatingSystem": "iOS, iPadOS",
+  "applicationCategory": "ProductivityApplication",
+  "inLanguage": ["en", "de", "it", "es"],
+  "url": "{{ site.url }}/about",
+  "downloadUrl": "https://apps.apple.com/app/id{{ site.app_store_id }}",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+}
+</script>

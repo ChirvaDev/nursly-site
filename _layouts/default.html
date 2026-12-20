@@ -1,15 +1,17 @@
+{%- assign L = page.lang | default: "en" -%}{%- assign t = site.data.i18n[L] -%}
 <!doctype html>
-<html lang="{{ site.lang }}">
+<html lang="{{ t.html }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="max-image-preview:large">
   {% seo %}
   {% feed_meta %}
+  {%- include hreflang.html %}
   {%- include breadcrumbs-ld.html %}
   <link rel="icon" href="{{ '/assets/favicon.png' | relative_url }}">
   <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {%- if site.app_store_id and site.app_store_id != "" %}
   <meta name="apple-itunes-app" content="app-id={{ site.app_store_id }}">
   {%- endif %}

@@ -1,0 +1,32 @@
+{%- comment -%}Template pages: make A4 the main download for visitors outside North America, Mexico and the Philippines (UK, Australia, EU…).
+Checks the time zone first (often right even when the browser language is en-US), then the language region. Without JS, Letter stays the default.{%- endcomment -%}
+<script>
+(function () {
+  var blocks = document.querySelectorAll('.tpl-dl');
+  if (!blocks.length) return;
+  var LETTER = /^(US|CA|MX|PH|CL|CO|VE|PR|GT|CR|PA|DO|SV|NI|HN|BO)$/;
+  function a4() {
+    var tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    if (tz) {
+      if (tz === 'Asia/Manila' || /^America\//.test(tz) || tz === 'Pacific/Honolulu') return false;
+      if (/^(Europe|Australia|Africa|Asia|Atlantic|Indian)\//.test(tz) || /^Pacific\/(Auckland|Chatham|Fiji)$/.test(tz)) return true;
+    }
+    var lang = (navigator.languages && navigator.languages[0]) || navigator.language || 'en-US';
+    var region = (lang.split('-')[1] || '').toUpperCase();
+    if (region) return !LETTER.test(region);
+    return !/^en/i.test(lang);
+  }
+  if (!a4()) return;
+  blocks.forEach(function (dl) {
+    var main = dl.querySelector('a.btn'), alt = dl.querySelector('a.btn-ghost');
+    if (!main || !alt) return;
+    var letter = main.getAttribute('href'), a4href = alt.getAttribute('href');
+    main.setAttribute('href', a4href); main.textContent = 'Download PDF · A4';
+    alt.setAttribute('href', letter); alt.textContent = 'Letter';
+    document.querySelectorAll('a.tpl-media').forEach(function (m) {
+      if (m.getAttribute('href') === letter) m.setAttribute('href', a4href);
+    });
+  });
+})();
+</script>

@@ -1,0 +1,12 @@
+# Nursly facts in one place, used by /about and /pricing.
+# Keep these true to the current App Store build: AI assistants and Google quote them.
+# Checked against the app code (2.0.1) on 2026-12-20. No price amounts here: prices are tested in the app.
+checked: "December 20, 2026"
+platforms: "iPhone and iPad"
+min_ios: "iOS 17 or later"
+app_languages: "English, German, Italian and Spanish"
+price_free: "Free to download, with your first 10 shifts free"
+pro_plans: "weekly or yearly subscription; the yearly plan has a free trial"
+alarm: "Rings through Silent Mode and Do Not Disturb on iOS 26.1 and later, from 15 minutes to 8 hours before a shift"
+reminders: "Notifications from 5 minutes to 24 hours before a shift"
+rotations: "Any cycle up to 28 days, filled 4, 8 or 12 weeks ahead"

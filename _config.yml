@@ -3,6 +3,7 @@ title: Nursly
 tagline: Nurse Shift Calendar & Pay Tracker
 description: Nursly is a nurse shift calendar and pay tracker for iPhone. Plan shifts, see your real earnings with night, weekend, holiday and overtime pay, and never oversleep with the shift alarm.
 lang: en
+locale: en_US
 
 url: "https://nursly.app"
 baseurl: ""

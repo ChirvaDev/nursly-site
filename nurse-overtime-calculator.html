@@ -80,12 +80,23 @@ ct_key: t-overtime
     </ul>
     <p>Hours count toward your weekly total in the order you work them. Once the week passes your overtime threshold, the remaining hours are paid at the <strong>full stacked rate × your overtime multiplier</strong> — so a night or weekend shift that runs into overtime keeps its differential.</p>
 
+    {% include figure.html src="/assets/blog/shift-differential-pay/stack" w=1280 h=798 alt="On a $40 base: day shift $40, night shift $46 with a 15% differential, Saturday night $50 with another 10% for the weekend" caption="How differentials stack on a $40 base rate." %}
+
+    <p>Not sure when your overtime starts? See <a href="{{ '/guides/do-nurses-get-overtime/' | relative_url }}">overtime after 8, 36 or 40 hours</a>. For the holiday box, check <a href="{{ '/guides/holiday-pay-for-nurses/' | relative_url }}">which holidays hospitals pay extra for</a>.</p>
+
     <h2>Example</h2>
     <p>With a $40 base rate, a 15% night differential and overtime after 40 hours at 1.5×, four 12-hour night shifts add up to 48 hours. The first 40 hours are paid at $46.00 ($40 + 15%), and the last 8 hours at $69.00 ($46.00 × 1.5). Gross pay: 40 × $46 + 8 × $69 = <strong>$2,392</strong>.</p>
+    {% include figure.html src="/assets/blog/shift-differential-pay/overtime" w=1280 h=594 alt="Four 12-hour nights at a $40 base and 15% night differential: $2,392 with overtime on the full $46 rate, $2,320 with overtime on the base rate only" caption="The same week, paid two ways. Overtime on your full rate adds $72." %}
 
     <h2>Do shift differentials count toward overtime?</h2>
     <p>In the United States, the Fair Labor Standards Act generally requires shift differentials to be included in the "regular rate" used to calculate overtime, which is how this calculator works. Rules can differ by employer, union contract, state and country — for example, some hospitals use the 8/80 system, and California also has daily overtime. When in doubt, check your contract or payroll department.</p>
     <p>Working a 12-hour rotation? The <a href="{{ '/12-hour-shift-schedule' | relative_url }}">12-hour shift schedule generator</a> shows which pay weeks go over 40 hours.</p>
+
+    <h2>Checking a whole year?</h2>
+    <p>Log every shift in the free <a href="{{ '/overtime-tracker-template' | relative_url }}">overtime tracker for Excel</a>. At tax time, see what <a href="{{ '/no-tax-on-overtime-nurses' | relative_url }}">no tax on overtime means for nurses</a>.</p>
+
+    <h2>Not sure what your differential should be?</h2>
+    <p>Compare yours with <a href="{{ '/nurse-night-shift-differential' | relative_url }}">real night and weekend rates from hospital contracts</a>, or read <a href="{{ '/guides/shift-differential-pay/' | relative_url }}">how shift differential pay works</a>.</p>
 
     <h2>Questions</h2>
     {% for item in site.data.calculator_faq %}

@@ -5,6 +5,8 @@ search_keywords: "dupont rotation 12 hour shifts 7 days off 4 week 28 day rotati
 topic: schedules
 image: /assets/blog/dupont-schedule/cover.jpg
 cover: true
+thumb: /assets/blog/dupont-schedule/thumb
+thumb_alt: "Two nurses in scrubs passing a clipboard at shift handover"
 cta_title: "See what your DuPont weeks pay"
 cta_text: "Nursly works out the pay for every shift, including overtime and night differentials. Your first 10 shifts are free."
 ---

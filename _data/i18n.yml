@@ -1,0 +1,390 @@
+# Site languages. Same languages as the app. Adding one: copy a block, add a folder with index, pricing and support (see /de), run _tools/make_qr.py.
+# English FAQ texts live in _data/faq.yml and _data/pricing_faq.yml. Tools, guides and legal pages are in English only.
+en:
+  name: English
+  html: en
+  short: EN
+  prefix: ""
+  nav: { features: Features, pricing: Pricing, guides: Guides & tools, about: About, support: Support, download: Download, language: Language, search: Search the site, menu: Menu, privacy: Privacy Policy, terms: Terms of Use }
+  store: { button: Download on the App Store, scan: "Or scan with your<br>iPhone camera", qr: "QR code: download Nursly from the App Store" }
+  footer: { tagline: The nurse shift calendar that shows what you actually earn., product: Product, get: Download for iPhone, tools: Free tools, all: All guides & tools, help: Help, contact: Contact, legal: Legal, made: Made for nurses and healthcare shift workers. }
+  home:
+    eyebrow: "Nurse shift calendar & pay tracker"
+    h1a: "Know what every shift"
+    h1b: "really pays."
+    lead: "Nights, weekends, holidays and overtime included. Plus a shift alarm."
+    hero_alt: "Nursly on iPhone: monthly earnings dashboard and shift calendar"
+    pills: [{ i: stethoscope, t: "Registered Nurses" }, { i: blood-pressure, t: "LPNs & LVNs" }, { i: towels, t: "CNAs & HCAs" }, { i: suitcase, t: "Travel nurses" }, { i: calendar, t: "Per diem & PRN" }, { i: oximeter, t: "ICU · ER · OR" }, { i: fob-watch, t: "NHS & bank shifts" }, { i: baby-hat, t: "Midwives" }, { i: badge, t: "Agency staff" }]
+    pills_short: [{ i: stethoscope, t: "RNs" }, { i: blood-pressure, t: "LPNs" }, { i: towels, t: "CNAs" }, { i: suitcase, t: "Travel nurses" }, { i: calendar, t: "Per diem" }] # phones: 3 + 2
+    feat_h: Everything you need to manage your shifts
+    feat_p: "Your schedule, your pay and your alarm in one app."
+    f1: { h: Easy shift tracking, p: "Add day, night, or per diem shifts in two taps. Nursly fills in the rest of your rotation for you.", alt: "Adding a shift in Nursly: day, night, per diem and on-call types with start, end and break" }
+    f2: { h: Smart pay forecasting, p: "See your gross and net pay instantly. Nursly works out overtime, differentials and estimated taxes for you.", alt: "Nursly monthly take-home pay with weekly hours and overtime" }
+    f3: { h: "An alarm that follows your schedule", p: "Nursly sets it from your shifts, 15 minutes to 8 hours ahead. It rings even in Silent Mode.", note: "Needs iOS 26.1 or later.", alt: "Nursly shift alarm on iPhone: Day Shift in 2h, 4:42, with a 5-minute snooze" }
+    tools_h: Free tools for nurses
+    tools_p: Print a schedule, plan a rotation or check your pay. No sign-up.
+    tools_all: All free tools & guides
+    faq_h: Questions? Answers.
+    faq_more: Still have a question?
+    faq_link: Get support
+    cta_h: Your time is valuable. Stop wasting it on math.
+    cta_p: Join nurses who know exactly what every shift is worth.
+  pricing:
+    h1: Simple, honest pricing.
+    p: Try it free. Upgrade only if it saves you time.
+    free: Free
+    free_sub: Download and try Nursly
+    free_list: [Your first 10 shifts, Pay rates with overtime & differentials, "Shift alarm, reminders & widgets", Custom shift types & templates, "No account, no credit card"]
+    badge: Most popular
+    pro_price: Weekly or yearly
+    pro_sub: Yearly plan includes a free trial
+    pro_list: [Unlimited shifts, Weekly hours & overtime charts, Payday notification & shift list, PDF reports for payroll, Apple Calendar sync & schedule sharing]
+    note: Prices are shown in your local currency in the app before you subscribe. Cancel anytime in iOS Settings.
+    faq_h: Pricing questions
+    faq_more: Something else?
+    cta_h: Start with your first 10 shifts — free.
+    cta_p: "No account, no credit card. Upgrade only if Nursly saves you time."
+  support:
+    h1: Support
+    intro: The fastest way to reach us is inside the app — no email or account needed.
+    in_app: 📱 In the Nursly app
+    path: Settings → Help & Feedback
+    a1: { h: Request a Feature, p: Suggest an idea and vote on what we build next. }
+    a2: { h: Report a Bug, p: Tell us what broke so we can fix it. }
+    a3: { h: Contact Support, p: "Questions about shifts, pay settings or your subscription." }
+    fine: "Adding your email is optional — leave it if you'd like a reply. We read every message."
+    cant_h: "Can't open the app?"
+    cant: "Email us at EMAIL. We usually reply within 1–2 business days."
+    common: Common questions
+    qa:
+      - q: How do I set up my pay rates?
+        a: "Open Settings → My Pay Rates and enter your hourly rate, overtime rules, night and weekend differentials, holiday multiplier and estimated tax. Nursly applies them to every shift automatically."
+      - q: "My shift alarm didn't ring."
+        a: "The shift alarm uses Apple's AlarmKit on iOS 26.1 and later. Make sure the alarm is turned on in Settings → Shift Alarm and that Nursly is allowed to use alarms in iOS Settings → Nursly. The Shift Alarm isn't available on earlier iOS versions — there Nursly sends shift reminders as regular notifications, which follow your Silent Mode and Focus settings."
+      - q: How do I add the widget?
+        a: "Touch and hold your Home Screen or Lock Screen, tap Edit → Add Widget, and choose Nursly. Settings → Widget Guide in the app walks you through it."
+      - q: "I bought Nursly Pro but it isn't unlocked."
+        a: "Open the Nursly Pro screen in the app and tap Restore Purchases. Make sure you're signed in with the same Apple ID you used to subscribe."
+      - q: How do I cancel or get a refund?
+        a: 'Cancel any time in iOS Settings → your name → Subscriptions → Nursly. Payments are handled by Apple, so refunds are requested from Apple at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.'
+      - q: I got a new phone. Where are my shifts?
+        a: "Your shifts are stored on your iPhone and are included in your regular iCloud or computer backup — restore your new phone from that backup to bring them over. Nursly doesn't sync shifts between devices through an account."
+    more: More answers in the
+
+de:
+  name: Deutsch
+  html: de
+  short: DE
+  prefix: /de
+  offer: Diese Seite gibt es auch auf Deutsch.
+  nav: { features: Funktionen, pricing: Preise, guides: Ratgeber (EN), about: Über uns (EN), support: Support, download: Laden, language: Sprache, search: Website durchsuchen, menu: Menü, privacy: Datenschutz (EN), terms: Nutzungsbedingungen (EN) }
+  store: { button: Laden im App Store, scan: "Oder mit der iPhone-<br>Kamera scannen", qr: "QR-Code: Nursly im App Store laden" }
+  footer: { tagline: "Der Schichtkalender für die Pflege, der zeigt, was du wirklich verdienst.", product: Produkt, get: Für iPhone laden, tools: Kostenlose Tools (EN), all: Alle Ratgeber & Tools, help: Hilfe, contact: Kontakt, legal: Rechtliches, made: Für Pflegekräfte und alle im Schichtdienst im Gesundheitswesen. }
+  home:
+    eyebrow: "Dienstplan-App für die Pflege"
+    h1a: "Sieh, was jeder Dienst"
+    h1b: "wirklich bringt."
+    lead: "Mit Zuschlägen für Nacht, Wochenende, Feiertage und Überstunden. Plus Schicht-Wecker."
+    hero_alt: "Nursly auf dem iPhone: Monatsverdienst und Schichtkalender"
+    note: Nursly gibt es auf Deutsch. Die Bilder zeigen die englische Version.
+    pills: [{ i: stethoscope, t: "Pflegefachkräfte" }, { i: towels, t: "Pflegehilfskräfte" }, { i: notebook, t: "Auszubildende" }, { i: calendar, t: "Springerpool" }, { i: oximeter, t: "Intensiv · ZNA · OP" }, { i: glasses, t: "Altenpflege" }, { i: baby-hat, t: "Hebammen" }, { i: badge, t: "Zeitarbeit" }, { i: lamp, t: "Dauernachtwachen" }]
+    pills_short: [{ i: stethoscope, t: "Pflege" }, { i: notebook, t: "Azubis" }, { i: oximeter, t: "Intensiv" }, { i: glasses, t: "Altenpflege" }, { i: badge, t: "Zeitarbeit" }] # phones: 3 + 2
+    feat_h: Alles für deinen Dienstplan
+    feat_p: "Dienstplan, Verdienst und Wecker in einer App."
+    f1: { h: Schichten schnell eintragen, p: "Früh-, Spät- oder Nachtdienst mit wenigen Fingertipps hinzufügen. Wiederkehrende Dienstfolgen füllt Nursly für dich aus.", alt: "Schicht in Nursly hinzufügen: Tag, Nacht und Bereitschaft mit Beginn, Ende und Pause" }
+    f2: { h: Verdienst im Voraus sehen, p: "Brutto und geschätztes Netto auf einen Blick. Überstunden und Zuschläge rechnet Nursly mit deinen eigenen Sätzen aus.", alt: "Monatsverdienst in Nursly mit Wochenstunden und Überstunden" }
+    f3: { h: "Ein Wecker, der deinen Dienstplan kennt", p: "Nursly stellt ihn nach deinen Diensten, 15 Minuten bis 8 Stunden vorher. Er klingelt auch im Stummmodus.", note: "Ab iOS 26.1.", alt: "Schicht-Wecker von Nursly auf dem iPhone, 2 Stunden vor dem Tagdienst, mit Schlummertaste" }
+    tools_h: Kostenlose Tools
+    tools_p: "Dienstplan ausdrucken, Schichtmodell planen oder Überstunden prüfen. Ohne Anmeldung, auf Englisch."
+    tools_all: Alle Tools & Ratgeber (auf Englisch)
+    faq_h: Fragen? Antworten.
+    faq_more: Noch eine Frage?
+    faq_link: Zum Support
+    cta_h: Deine Zeit ist zu schade zum Nachrechnen.
+    cta_p: "Trag deine Dienste ein und sieh, was jede Schicht bringt."
+  pricing:
+    h1: Einfache, ehrliche Preise.
+    p: Kostenlos testen. Upgrade nur, wenn es dir Zeit spart.
+    free: Kostenlos
+    free_sub: Nursly laden und ausprobieren
+    free_list: [Deine ersten 10 Schichten, Stundenlohn mit Überstunden & Zuschlägen, "Schicht-Wecker, Erinnerungen & Widgets", Eigene Schichttypen & Vorlagen, "Kein Konto, keine Kreditkarte"]
+    badge: Empfohlen
+    zero: "0 €"
+    pro_price: Wöchentlich oder jährlich
+    pro_sub: Jahresabo mit kostenlosem Probezeitraum
+    pro_list: [Unbegrenzt viele Schichten, Wochenstunden & Überstunden als Diagramm, Zahltag-Mitteilung & Schichtliste, PDF-Berichte, Sync mit Apple Kalender & Dienstplan teilen]
+    note: Den Preis in deiner Währung siehst du in der App vor dem Abschluss. Jederzeit kündbar in den iOS-Einstellungen.
+    faq_h: Fragen zu den Preisen
+    faq_more: Etwas anderes?
+    cta_h: "Starte mit 10 kostenlosen Schichten."
+    cta_p: "Kein Konto, keine Kreditkarte. Upgrade nur, wenn Nursly dir Zeit spart."
+  support:
+    h1: Support
+    intro: "Am schnellsten erreichst du uns direkt in der App, ohne E-Mail und ohne Konto."
+    in_app: 📱 In der Nursly-App
+    path: Einstellungen → Hilfe & Feedback
+    a1: { h: Funktion wünschen, p: "Schlag eine Idee vor und stimme ab, was als Nächstes kommt." }
+    a2: { h: Fehler melden, p: "Sag uns, was nicht klappt, damit wir es beheben können." }
+    a3: { h: Support kontaktieren, p: "Fragen zu Schichten, Lohnsätzen oder deinem Abo." }
+    fine: "Deine E-Mail-Adresse ist freiwillig. Gib sie an, wenn du eine Antwort möchtest. Wir lesen jede Nachricht."
+    cant_h: App lässt sich nicht öffnen?
+    cant: "Schreib uns an EMAIL. Wir antworten meist innerhalb von 1–2 Werktagen."
+    common: Häufige Fragen
+    qa:
+      - q: Wie stelle ich meinen Stundenlohn ein?
+        a: "Öffne Einstellungen → Meine Lohnsätze und gib Stundenlohn, Überstundenregeln, Nacht- und Wochenendzuschläge, Feiertagsfaktor und geschätzte Abzüge ein. Nursly wendet sie auf jede Schicht an."
+      - q: Der Schicht-Wecker hat nicht geklingelt.
+        a: "Der Schicht-Wecker nutzt Apples AlarmKit ab iOS 26.1. Prüfe, ob er unter Einstellungen → Schicht-Wecker eingeschaltet ist und ob Nursly in den iOS-Einstellungen Wecker verwenden darf. Auf älteren iOS-Versionen gibt es den Wecker nicht. Dort schickt Nursly normale Mitteilungen, die sich nach Stummmodus und Fokus richten."
+      - q: Wie füge ich das Widget hinzu?
+        a: "Halte den Home- oder Sperrbildschirm gedrückt, tippe auf Bearbeiten → Widget hinzufügen und wähle Nursly. In der App hilft dir Einstellungen → Widget-Anleitung."
+      - q: "Ich habe Nursly Pro gekauft, aber es ist nicht freigeschaltet."
+        a: "Öffne in der App die Seite zu Nursly Pro und stelle deine Käufe wieder her. Du musst mit derselben Apple-ID angemeldet sein wie beim Kauf."
+      - q: Wie kündige ich oder bekomme mein Geld zurück?
+        a: 'Kündigen kannst du jederzeit in den iOS-Einstellungen → dein Name → Abonnements → Nursly. Zahlungen laufen über Apple, daher beantragst du Erstattungen bei Apple unter <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.'
+      - q: Ich habe ein neues iPhone. Wo sind meine Schichten?
+        a: "Deine Schichten sind auf deinem iPhone gespeichert und Teil deines normalen iCloud- oder Computer-Backups. Stelle das neue iPhone aus diesem Backup wieder her. Ein Konto zum Synchronisieren gibt es in Nursly nicht."
+      - q: Was passiert mit meinen Daten?
+        a: 'Schichten und Verdienst bleiben auf deinem iPhone. Für die Verbesserung der App erfassen wir pseudonyme Nutzungsdaten. Alle Details stehen in der <a href="/privacy">Datenschutzerklärung</a> (auf Englisch).'
+    more: Weitere Antworten findest du in den
+  faq:
+    - q: Was ist Nursly?
+      a: "Nursly ist ein Schichtkalender mit Verdienstrechner für Pflegekräfte und alle, die im Gesundheitswesen im Schichtdienst arbeiten. Du planst Tag-, Nacht- und Bereitschaftsdienste und siehst, was du verdienst, inklusive Nacht-, Wochenend-, Feiertags- und Überstundenzuschlägen."
+    - q: Wie berechnet Nursly meinen Verdienst?
+      a: "Du gibst einmal deinen Stundenlohn, deine Zuschläge in Prozent und die Überstundenregel ein. Nursly rechnet damit jede Schicht aus und zeigt Brutto, geschätzte Abzüge und Netto. Die Sätze legst du selbst fest. Nursly kennt deinen Tarifvertrag nicht und ersetzt keine Lohnabrechnung."
+    - q: Klingelt der Schicht-Wecker auch im Stummmodus?
+      a: "Ja. Ab iOS 26.1 nutzt der Wecker Apples AlarmKit und klingelt auch bei Stummmodus und „Nicht stören“. Du wählst, wie früh er dich weckt: 15 Minuten bis 8 Stunden vor der Schicht."
+    - q: Kann ich meinen Dienstplan mit der Familie teilen?
+      a: "Ja. Mit Nursly Pro überträgst du deine Dienste in den Apple Kalender, teilst deinen Dienstplan und exportierst einen PDF-Bericht."
+    - q: Ist Nursly kostenlos?
+      a: "Der Download und deine ersten 10 Schichten sind kostenlos, mit Lohnsätzen, Schicht-Wecker und Widgets. Nursly Pro bietet unbegrenzt viele Schichten, Wochendiagramme, PDF-Berichte, Kalender-Sync und Teilen."
+    - q: Wo werden meine Daten gespeichert?
+      a: "Dein Schichtkalender und dein Verdienst liegen auf deinem iPhone, ein Konto brauchst du nicht. Um die App zu verbessern, erfassen wir pseudonyme Nutzungsdaten. Die Details stehen in der Datenschutzerklärung."
+    - q: Funktioniert Nursly in Deutschland, Österreich und der Schweiz?
+      a: "Ja. Nursly funktioniert mit Euro, Franken und jeder anderen Währung und mit jedem Schichtmodell, ob Früh-, Spät- und Nachtdienst oder 12-Stunden-Schichten."
+  pricing_faq:
+    - q: Läuft die kostenlose Version ab?
+      a: "Nein, es gibt kein Zeitlimit. Deine ersten 10 Schichten sind kostenlos und bleiben in der App."
+    - q: Was passiert nach den ersten 10 Schichten?
+      a: "Alles bleibt erhalten, auch der Verdienst dazu. Für weitere Schichten brauchst du Nursly Pro."
+    - q: Brauche ich Pro für den Verdienstrechner?
+      a: "Nein. Stundenlohn, Nacht- und Wochenendzuschläge, Feiertage, Überstundenregeln und geschätzte Abzüge sind kostenlos."
+    - q: Gibt es einen kostenlosen Probezeitraum?
+      a: "Ja, beim Jahresabo. Wenn du mindestens 24 Stunden vor Ablauf kündigst, wird nichts berechnet. Das Wochenabo startet sofort."
+    - q: Was kostet Nursly Pro?
+      a: "Pro gibt es als Wochen- oder Jahresabo. Die Preise unterscheiden sich je nach Land. Den aktuellen Preis in deiner Währung siehst du in der App, bevor du abschließt."
+    - q: Wie kündige ich?
+      a: "In den iOS-Einstellungen → dein Name → Abonnements → Nursly. Pro bleibt bis zum Ende des bezahlten Zeitraums aktiv."
+    - q: Was passiert mit meinen Schichten, wenn ich kündige?
+      a: "Deine Schichten und dein Verdienst bleiben auf dem iPhone. Pro-Funktionen und neue Schichten über das kostenlose Limit hinaus sind gesperrt, bis du wieder abonnierst."
+
+es:
+  name: Español
+  html: es
+  short: ES
+  prefix: /es
+  offer: Esta página también está en español.
+  nav: { features: Funciones, pricing: Precios, guides: Guías (EN), about: Acerca de (EN), support: Soporte, download: Descargar, language: Idioma, search: Buscar en el sitio, menu: Menú, privacy: Privacidad (EN), terms: Términos de uso (EN) }
+  store: { button: Descargar en el App Store, scan: "O escanéalo con la<br>cámara del iPhone", qr: "Código QR: descarga Nursly en el App Store" }
+  footer: { tagline: El calendario de turnos para enfermería que muestra lo que ganas de verdad., product: Producto, get: Descargar para iPhone, tools: Herramientas gratis (EN), all: Todas las guías y herramientas, help: Ayuda, contact: Contacto, legal: Legal, made: Para profesionales de enfermería y sanidad que trabajan a turnos. }
+  home:
+    eyebrow: "Calendario de turnos para enfermería"
+    h1a: "Mira cuánto ganas"
+    h1b: "en cada turno."
+    lead: "Con noches, fines de semana, festivos y horas extra. Y alarma de turno."
+    hero_alt: "Nursly en el iPhone: ingresos del mes y calendario de turnos"
+    note: Nursly está en español. Las imágenes muestran la versión en inglés.
+    pills: [{ i: stethoscope, t: "Enfermería" }, { i: towels, t: "TCAE y auxiliares" }, { i: notebook, t: "Estudiantes" }, { i: calendar, t: "Suplencias" }, { i: oximeter, t: "UCI · Urgencias · Quirófano" }, { i: glasses, t: "Geriatría" }, { i: baby-hat, t: "Matronas" }, { i: blood-pressure, t: "Emergencias" }, { i: lamp, t: "Turno de noche" }]
+    pills_short: [{ i: stethoscope, t: "Enfermería" }, { i: towels, t: "TCAE" }, { i: oximeter, t: "UCI" }, { i: glasses, t: "Geriatría" }, { i: baby-hat, t: "Matronas" }] # phones: 3 + 2
+    feat_h: Todo para organizar tus turnos
+    feat_p: "Tus turnos, tu sueldo y tu alarma en una sola app."
+    f1: { h: Turnos en segundos, p: "Añade turnos de día, de noche o guardias con pocos toques. Si tu rotación se repite, Nursly rellena las próximas semanas.", alt: "Añadir un turno en Nursly: día, noche y guardia con inicio, fin y descanso" }
+    f2: { h: Tu sueldo por adelantado, p: "Consulta el bruto y el neto estimado al momento. Nursly calcula horas extra y pluses con tus propias tarifas.", alt: "Ingresos netos del mes en Nursly con horas semanales y extra" }
+    f3: { h: "Una alarma que sigue tus turnos", p: "Nursly la programa según tus turnos, de 15 minutos a 8 horas antes. Suena incluso en modo Silencio.", note: "Requiere iOS 26.1 o posterior.", alt: "Alarma de turno de Nursly en el iPhone, 2 horas antes del turno de día, con botón para posponer" }
+    tools_h: Herramientas gratis
+    tools_p: "Imprime un cuadrante, planifica una rotación o revisa tus horas extra. Sin registro y en inglés."
+    tools_all: Todas las herramientas y guías (en inglés)
+    faq_h: Preguntas y respuestas
+    faq_more: ¿Tienes otra pregunta?
+    faq_link: Ir a soporte
+    cta_h: Tu tiempo vale demasiado para pasarlo haciendo cuentas.
+    cta_p: Añade tus turnos y mira cuánto vale cada uno.
+  pricing:
+    h1: Precios simples y claros.
+    p: Pruébalo gratis. Pásate a Pro solo si te ahorra tiempo.
+    free: Gratis
+    free_sub: Descarga y prueba Nursly
+    free_list: [Tus primeros 10 turnos, Tarifas con horas extra y pluses, "Alarma de turno, recordatorios y widgets", Tipos de turno y plantillas propios, "Sin cuenta ni tarjeta"]
+    badge: Recomendado
+    zero: "0 €"
+    pro_price: Semanal o anual
+    pro_sub: El plan anual incluye una prueba gratis
+    pro_list: [Turnos ilimitados, Gráficos de horas semanales y extra, Aviso del día de pago y lista de turnos, Informes PDF, Calendario de Apple y compartir turnos]
+    note: Verás el precio en tu moneda en la app antes de suscribirte. Cancela cuando quieras en los Ajustes de iOS.
+    faq_h: Preguntas sobre precios
+    faq_more: ¿Otra duda?
+    cta_h: Empieza con 10 turnos gratis.
+    cta_p: "Sin cuenta ni tarjeta. Pásate a Pro solo si Nursly te ahorra tiempo."
+  support:
+    h1: Soporte
+    intro: "La forma más rápida de contactarnos es desde la app, sin correo ni cuenta."
+    in_app: 📱 En la app Nursly
+    path: Ajustes → Ayuda y comentarios
+    a1: { h: Solicitar una función, p: Propón una idea y vota lo que haremos después. }
+    a2: { h: Reportar un error, p: Cuéntanos qué falla para que podamos arreglarlo. }
+    a3: { h: Contactar soporte, p: "Dudas sobre turnos, tarifas o tu suscripción." }
+    fine: "Tu correo es opcional. Déjalo si quieres una respuesta. Leemos todos los mensajes."
+    cant_h: ¿No puedes abrir la app?
+    cant: "Escríbenos a EMAIL. Solemos responder en 1 o 2 días laborables."
+    common: Preguntas frecuentes
+    qa:
+      - q: ¿Cómo configuro mis tarifas?
+        a: "Abre Ajustes → Mis tarifas e introduce tu precio por hora, las reglas de horas extra, los pluses de noche y fin de semana, el multiplicador de festivos y los impuestos estimados. Nursly los aplica a cada turno."
+      - q: La alarma de turno no sonó.
+        a: "La alarma de turno usa AlarmKit de Apple en iOS 26.1 o posterior. Comprueba que esté activada en Ajustes → Alarma de turno y que Nursly tenga permiso para usar alarmas en los Ajustes de iOS. En versiones anteriores la alarma no está disponible: Nursly envía notificaciones normales, que siguen el modo Silencio y tus modos de concentración."
+      - q: ¿Cómo añado el widget?
+        a: "Mantén pulsada la pantalla de inicio o de bloqueo, toca Editar → Añadir widget y elige Nursly. En la app, Ajustes → Guía de Widgets te lo explica paso a paso."
+      - q: "Compré Nursly Pro, pero no está activo."
+        a: "Abre la pantalla de Nursly Pro en la app y restaura tus compras. Debes usar el mismo Apple ID con el que te suscribiste."
+      - q: ¿Cómo cancelo o pido un reembolso?
+        a: 'Cancela cuando quieras en Ajustes de iOS → tu nombre → Suscripciones → Nursly. Apple gestiona los pagos, así que los reembolsos se piden a Apple en <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.'
+      - q: Tengo un iPhone nuevo. ¿Dónde están mis turnos?
+        a: "Tus turnos se guardan en tu iPhone y forman parte de tu copia de seguridad de iCloud o del ordenador. Restaura el iPhone nuevo desde esa copia. Nursly no sincroniza turnos mediante una cuenta."
+      - q: ¿Qué pasa con mis datos?
+        a: 'Tus turnos e ingresos se quedan en tu iPhone. Para mejorar la app recogemos datos de uso seudónimos. Todos los detalles están en la <a href="/privacy">política de privacidad</a> (en inglés).'
+    more: Más respuestas en las
+  faq:
+    - q: ¿Qué es Nursly?
+      a: "Nursly es un calendario de turnos con cálculo de ingresos para enfermería y personal sanitario. Organiza turnos de día, de noche y guardias, y mira cuánto ganas, con noches, fines de semana, festivos y horas extra incluidos."
+    - q: ¿Cómo calcula Nursly mis ingresos?
+      a: "Introduces una vez tu precio por hora, tus pluses en porcentaje y la regla de horas extra. Nursly los aplica a cada turno y muestra el bruto, los impuestos estimados y el neto. Las tarifas las pones tú: Nursly no conoce tu convenio y no sustituye a la nómina."
+    - q: ¿La alarma suena en modo Silencio?
+      a: "Sí. En iOS 26.1 o posterior usa AlarmKit de Apple y suena aunque tengas el modo Silencio o No molestar. Eliges con cuánta antelación: de 15 minutos a 8 horas antes del turno."
+    - q: ¿Puedo compartir mis turnos con mi familia?
+      a: "Sí. Con Nursly Pro puedes pasar los turnos al Calendario de Apple, compartir tu horario y exportar un informe PDF."
+    - q: ¿Nursly es gratis?
+      a: "La descarga y tus primeros 10 turnos son gratis, con tarifas, alarma de turno y widgets. Nursly Pro añade turnos ilimitados, gráficos semanales, informes PDF, calendario y compartir."
+    - q: ¿Dónde se guardan mis datos?
+      a: "Tu calendario de turnos y tus ingresos se guardan en tu iPhone, sin crear una cuenta. Para mejorar la app recogemos datos de uso seudónimos. Los detalles están en la política de privacidad."
+    - q: ¿Funciona en España y Latinoamérica?
+      a: "Sí. Nursly funciona con cualquier moneda y cualquier rotación: mañanas, tardes y noches, turnos de 12 horas o guardias."
+  pricing_faq:
+    - q: ¿Caduca la versión gratis?
+      a: "No, no hay límite de tiempo. Tus primeros 10 turnos son gratis y se quedan en la app."
+    - q: ¿Qué pasa después de los primeros 10 turnos?
+      a: "Todo lo que añadiste se conserva, también lo que ganaste. Para añadir más turnos necesitas Nursly Pro."
+    - q: ¿Necesito Pro para calcular mis ingresos?
+      a: "No. El precio por hora, los pluses de noche y fin de semana, los festivos, las horas extra y los impuestos estimados son gratis."
+    - q: ¿Hay prueba gratis?
+      a: "Sí, con el plan anual. Si cancelas al menos 24 horas antes de que termine, no se cobra nada. El plan semanal empieza de inmediato."
+    - q: ¿Cuánto cuesta Nursly Pro?
+      a: "Hay un plan semanal y otro anual. El precio cambia según el país y siempre lo verás en tu moneda en la app antes de suscribirte."
+    - q: ¿Cómo cancelo?
+      a: "En Ajustes de iOS → tu nombre → Suscripciones → Nursly. Conservas Pro hasta el final del periodo pagado."
+    - q: ¿Qué pasa con mis turnos si cancelo?
+      a: "Tus turnos e ingresos siguen en tu iPhone. Las funciones Pro y los turnos nuevos por encima del límite gratis se bloquean hasta que vuelvas a suscribirte."
+
+it:
+  name: Italiano
+  html: it
+  short: IT
+  prefix: /it
+  offer: Questa pagina è disponibile anche in italiano.
+  nav: { features: Funzioni, pricing: Prezzi, guides: Guide (EN), about: Chi siamo (EN), support: Supporto, download: Scarica, language: Lingua, search: Cerca nel sito, menu: Menu, privacy: Privacy (EN), terms: Termini d'uso (EN) }
+  store: { button: Scarica su App Store, scan: "Oppure inquadra con la<br>fotocamera dell'iPhone", qr: "Codice QR: scarica Nursly da App Store" }
+  footer: { tagline: "Il calendario turni per infermieri che mostra quanto guadagni davvero.", product: Prodotto, get: Scarica per iPhone, tools: Strumenti gratuiti (EN), all: Tutte le guide e gli strumenti, help: Aiuto, contact: Contatti, legal: Note legali, made: Per infermieri e personale sanitario che lavora su turni. }
+  home:
+    eyebrow: "Calendario turni e stipendio per infermieri"
+    h1a: "Vedi quanto guadagni"
+    h1b: "a ogni turno."
+    lead: "Notti, weekend, festivi e straordinari inclusi. Più la sveglia turno."
+    hero_alt: "Nursly su iPhone: guadagno del mese e calendario turni"
+    note: Nursly è in italiano. Le immagini mostrano la versione inglese.
+    pills: [{ i: stethoscope, t: "Infermieri" }, { i: towels, t: "OSS" }, { i: notebook, t: "Studenti" }, { i: calendar, t: "Liberi professionisti" }, { i: oximeter, t: "Terapia intensiva · PS · Sala" }, { i: glasses, t: "RSA" }, { i: baby-hat, t: "Ostetriche" }, { i: blood-pressure, t: "Emergenza 118" }, { i: lamp, t: "Notti" }]
+    pills_short: [{ i: stethoscope, t: "Infermieri" }, { i: towels, t: "OSS" }, { i: glasses, t: "RSA" }, { i: oximeter, t: "Terapia intensiva" }, { i: baby-hat, t: "Ostetriche" }] # phones: 3 + 2
+    feat_h: Tutto per gestire i tuoi turni
+    feat_p: "Turni, stipendio e sveglia in un'unica app."
+    f1: { h: Turni in pochi tocchi, p: "Aggiungi turni di giorno, di notte o reperibilità in pochi secondi. Se la turnazione si ripete, Nursly compila le settimane successive.", alt: "Aggiungere un turno in Nursly: giorno, notte e reperibilità con inizio, fine e pausa" }
+    f2: { h: Guadagni in anticipo, p: "Vedi subito il lordo e il netto stimato. Nursly calcola straordinari e maggiorazioni con le tue tariffe.", alt: "Guadagno netto del mese in Nursly con ore settimanali e straordinari" }
+    f3: { h: "Una sveglia che segue i tuoi turni", p: "Nursly la imposta in base ai turni, da 15 minuti a 8 ore prima. Suona anche in modalità Silenzioso.", note: "Richiede iOS 26.1 o versioni successive.", alt: "Sveglia turno di Nursly su iPhone, 2 ore prima del turno di giorno, con pulsante per posticipare" }
+    tools_h: Strumenti gratuiti
+    tools_p: "Stampa un calendario turni, pianifica una turnazione o controlla gli straordinari. Senza registrazione, in inglese."
+    tools_all: Tutti gli strumenti e le guide (in inglese)
+    faq_h: Domande e risposte
+    faq_more: Hai un'altra domanda?
+    faq_link: Vai al supporto
+    cta_h: Il tuo tempo vale troppo per passarlo a fare conti.
+    cta_p: Aggiungi i turni e scopri quanto vale ognuno.
+  pricing:
+    h1: Prezzi semplici e chiari.
+    p: Provalo gratis. Passa a Pro solo se ti fa risparmiare tempo.
+    free: Gratis
+    free_sub: Scarica e prova Nursly
+    free_list: [I tuoi primi 10 turni, Tariffe con straordinari e maggiorazioni, "Sveglia turno, promemoria e widget", Tipi di turno e modelli personalizzati, "Nessun account, nessuna carta"]
+    badge: Consigliato
+    zero: "0 €"
+    pro_price: Settimanale o annuale
+    pro_sub: Il piano annuale include una prova gratuita
+    pro_list: [Turni illimitati, Grafici di ore settimanali e straordinari, Avviso del giorno di paga e lista turni, Report PDF, Calendario Apple e condivisione dei turni]
+    note: Il prezzo nella tua valuta è indicato nell'app prima dell'abbonamento. Disdici quando vuoi nelle Impostazioni iOS.
+    faq_h: Domande sui prezzi
+    faq_more: Altro?
+    cta_h: Inizia con 10 turni gratis.
+    cta_p: "Nessun account, nessuna carta. Passa a Pro solo se Nursly ti fa risparmiare tempo."
+  support:
+    h1: Supporto
+    intro: "Il modo più rapido per contattarci è dall'app, senza email né account."
+    in_app: 📱 Nell'app Nursly
+    path: Impostazioni → Aiuto e feedback
+    a1: { h: Richiedi una funzionalità, p: Proponi un'idea e vota le prossime novità. }
+    a2: { h: Segnala un bug, p: "Dicci cosa non funziona, così possiamo sistemarlo." }
+    a3: { h: Contatta supporto, p: "Domande su turni, tariffe o abbonamento." }
+    fine: "L'email è facoltativa. Lasciala se vuoi una risposta. Leggiamo ogni messaggio."
+    cant_h: Non riesci ad aprire l'app?
+    cant: "Scrivici a EMAIL. Di solito rispondiamo entro 1–2 giorni lavorativi."
+    common: Domande frequenti
+    qa:
+      - q: Come imposto le mie tariffe?
+        a: "Apri Impostazioni → Le mie tariffe e inserisci paga oraria, regole per gli straordinari, maggiorazioni per notti e weekend, moltiplicatore per i festivi e tasse stimate. Nursly li applica a ogni turno."
+      - q: La sveglia turno non ha suonato.
+        a: "La sveglia turno usa AlarmKit di Apple da iOS 26.1 in poi. Controlla che sia attiva in Impostazioni → Sveglia turno e che Nursly possa usare le sveglie nelle Impostazioni iOS. Nelle versioni precedenti la sveglia non è disponibile: Nursly invia normali notifiche, che seguono la modalità Silenzioso e le Full immersion."
+      - q: Come aggiungo il widget?
+        a: "Tieni premuta la schermata Home o di blocco, tocca Modifica → Aggiungi widget e scegli Nursly. Nell'app trovi i passaggi in Impostazioni → Guida Widget."
+      - q: "Ho acquistato Nursly Pro ma non è attivo."
+        a: "Apri la schermata di Nursly Pro nell'app e ripristina gli acquisti. Devi usare lo stesso ID Apple con cui ti sei abbonato."
+      - q: Come disdico o chiedo un rimborso?
+        a: 'Disdici quando vuoi in Impostazioni iOS → il tuo nome → Abbonamenti → Nursly. I pagamenti sono gestiti da Apple, quindi i rimborsi si chiedono ad Apple su <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.'
+      - q: Ho un nuovo iPhone. Dove sono i miei turni?
+        a: "I turni sono salvati sul tuo iPhone e fanno parte del normale backup su iCloud o sul computer. Ripristina il nuovo iPhone da quel backup. Nursly non sincronizza i turni tramite un account."
+      - q: Cosa succede ai miei dati?
+        a: 'Turni e guadagni restano sul tuo iPhone. Per migliorare l’app raccogliamo dati di utilizzo pseudonimi. Tutti i dettagli sono nella <a href="/privacy">privacy policy</a> (in inglese).'
+    more: Altre risposte nelle
+  faq:
+    - q: Che cos'è Nursly?
+      a: "Nursly è un calendario turni con calcolo dei guadagni per infermieri e personale sanitario. Pianifichi turni di giorno, di notte e reperibilità e vedi quanto guadagni, con notti, weekend, festivi e straordinari inclusi."
+    - q: Come calcola Nursly i miei guadagni?
+      a: "Inserisci una volta la paga oraria, le maggiorazioni in percentuale e la regola degli straordinari. Nursly le applica a ogni turno e mostra lordo, tasse stimate e netto. Le tariffe le imposti tu: Nursly non conosce il tuo contratto e non sostituisce la busta paga."
+    - q: La sveglia suona in modalità Silenzioso?
+      a: "Sì. Da iOS 26.1 in poi usa AlarmKit di Apple e suona anche con Silenzioso o Non disturbare. Scegli tu l'anticipo: da 15 minuti a 8 ore prima del turno."
+    - q: Posso condividere i turni con la famiglia?
+      a: "Sì. Con Nursly Pro puoi portare i turni nel Calendario Apple, condividere il tuo orario ed esportare un report PDF."
+    - q: Nursly è gratis?
+      a: "Il download e i primi 10 turni sono gratis, con tariffe, sveglia turno e widget. Nursly Pro aggiunge turni illimitati, grafici settimanali, report PDF, calendario e condivisione."
+    - q: Dove sono salvati i miei dati?
+      a: "Il calendario turni e i guadagni sono salvati sul tuo iPhone, senza creare un account. Per migliorare l'app raccogliamo dati di utilizzo pseudonimi. I dettagli sono nella privacy policy."
+    - q: Funziona con i turni di mattina, pomeriggio e notte?
+      a: "Sì. Nursly gestisce qualsiasi turnazione con un ciclo fino a 28 giorni, anche i turni di 12 ore, e qualsiasi valuta."
+  pricing_faq:
+    - q: La versione gratuita scade?
+      a: "No, non c'è un limite di tempo. I primi 10 turni sono gratis e restano nell'app."
+    - q: Cosa succede dopo i primi 10 turni?
+      a: "Tutto quello che hai inserito resta, compresi i guadagni. Per aggiungere altri turni serve Nursly Pro."
+    - q: Serve Pro per calcolare i guadagni?
+      a: "No. Paga oraria, maggiorazioni per notti e weekend, festivi, straordinari e tasse stimate sono gratis."
+    - q: C'è una prova gratuita?
+      a: "Sì, con il piano annuale. Se disdici almeno 24 ore prima della fine non paghi nulla. Il piano settimanale parte subito."
+    - q: Quanto costa Nursly Pro?
+      a: "C'è un piano settimanale e uno annuale. Il prezzo cambia da Paese a Paese e lo vedi sempre nella tua valuta nell'app prima di abbonarti."
+    - q: Come disdico?
+      a: "In Impostazioni iOS → il tuo nome → Abbonamenti → Nursly. Pro resta attivo fino alla fine del periodo pagato."
+    - q: Cosa succede ai turni se disdico?
+      a: "Turni e guadagni restano sul tuo iPhone. Le funzioni Pro e i nuovi turni oltre il limite gratuito sono bloccati finché non ti abboni di nuovo."
