@@ -5,7 +5,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="max-image-preview:large">
+  {%- if page.seo_title %}
+  <title>{{ page.seo_title | escape }}</title>
+  {% seo title=false %}
+  {%- else %}
   {% seo %}
+  {%- endif %}
   {% feed_meta %}
   {%- include hreflang.html %}
   {%- include breadcrumbs-ld.html %}
