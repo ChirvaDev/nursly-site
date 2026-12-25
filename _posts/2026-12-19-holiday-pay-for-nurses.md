@@ -1,6 +1,6 @@
 ---
-title: "Holiday Pay for Nurses: Do You Get Time and a Half?"
-description: "Do nurses get holiday pay? What the law says, which holidays real hospital contracts pay at time and a half, and why night shift often gets less than 12 hours."
+title: "Do Nurses Get Time and a Half on Holidays? Real Rates"
+description: "Usually yes: most hospital contracts we checked pay 1.5× on holidays and the VA pays double, but US law doesn't require it. Which days count, what a 12 earns."
 search_keywords: "holiday pay nurse christmas thanksgiving christmas eve juneteenth mlk presidents day veterans day time and a half double time premium bank holiday public holiday per diem"
 topic: pay
 image: /assets/blog/holiday-pay-for-nurses/cover.jpg

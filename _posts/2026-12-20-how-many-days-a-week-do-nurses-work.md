@@ -1,6 +1,6 @@
 ---
-title: "How Many Days a Week Do Nurses Work? 3, 4 or 5"
-description: "Most full-time hospital nurses work 3 days a week, 12 hours each. Is 36 hours full time, how many days that is a month and a year, and what it does to pay."
+title: "How Many Days a Week Do Nurses Work? 3 On, 4 Off"
+description: "Most hospital nurses work three 12-hour shifts: 36 hours and 4 days off a week. When it's 4 or 5 days, whether 36 hours is full time, and totals per month."
 search_keywords: "how many days hours a week month year do nurses work 3 days 36 hours full time part time 3x12 three 12 hour shifts 4x10 5x8 fte 0.9 schedule"
 topic: schedules
 image: /assets/blog/how-many-days-a-week-do-nurses-work/cover.jpg
