@@ -1,0 +1,256 @@
+---
+layout: null
+sitemap: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Shift schedule · Nursly</title>
+  <meta property="og:title" content="Shift schedule">
+  <meta property="og:description" content="See the latest shifts. Updates by itself.">
+  <meta property="og:image" content="{{ '/assets/apple-touch-icon.png' | absolute_url }}">
+  <link rel="icon" href="{{ '/assets/favicon.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
+  <style>
+    :root { --accent:#6E80FF; --text:#111111; --muted:#6B6B73; --soft:#8E8E93; --bg:#F4F5FA; --card:#FFFFFF; --today:#EEF0FF; --rule:#E3E4EA; }
+    * { box-sizing:border-box; }
+    html { -webkit-text-size-adjust:100%; }
+    body { margin:0; background:var(--bg); color:var(--text); font:15px/1.4 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; }
+    main { max-width:520px; margin:0 auto; padding:28px 20px calc(32px + env(safe-area-inset-bottom)); }
+    .brand { display:flex; align-items:center; gap:6px; color:var(--accent); font-size:13px; font-weight:600; }
+    .brand i { width:18px; height:18px; border-radius:5px; background:var(--accent); display:inline-block; }
+    h1 { font-size:30px; line-height:1.15; margin:6px 0 6px; letter-spacing:-0.01em; overflow-wrap:anywhere; }
+    .updated { color:var(--muted); font-size:13px; margin:0; }
+    .label { color:var(--soft); font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; margin:24px 0 10px; display:flex; justify-content:space-between; align-items:center; }
+    .shifts { display:grid; gap:10px; }
+    .shift { display:flex; align-items:center; gap:12px; background:var(--card); border-radius:14px; padding:14px; }
+    .shift.now { background:var(--today); }
+    .bar { width:5px; height:40px; border-radius:3px; flex:none; }
+    .what { flex:1; min-width:0; }
+    .what b { display:block; font-size:16px; overflow-wrap:anywhere; }
+    .what span { color:var(--muted); font-size:13px; }
+    .when { text-align:right; flex:none; }
+    .when em { display:block; font-style:normal; color:var(--accent); font-size:11px; font-weight:700; text-transform:uppercase; }
+    .when span { font-size:13px; font-weight:600; color:#3A3A40; }
+    .empty { color:var(--muted); background:var(--card); border-radius:14px; padding:16px; }
+    .nav { display:flex; gap:6px; }
+    .nav button { border:0; background:var(--card); color:var(--accent); width:32px; height:28px; border-radius:8px; font-size:16px; cursor:pointer; }
+    .nav button:disabled { color:#C7C7CC; cursor:default; }
+    .month { background:var(--card); border-radius:16px; padding:12px 8px; }
+    .grid { display:grid; grid-template-columns:repeat(7, 1fr); row-gap:4px; }
+    .wd { text-align:center; font-size:11px; font-weight:600; color:var(--soft); padding-bottom:6px; }
+    .day { height:46px; display:flex; flex-direction:column; align-items:center; gap:4px; padding-top:6px; }
+    .day .n { width:24px; height:24px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:500; }
+    .day.today .n { background:var(--accent); color:#fff; font-weight:700; }
+    .day .marks { display:flex; gap:2px; }
+    .day .marks i { width:22px; height:4px; border-radius:2px; display:block; }
+    .day .marks.two i { width:10px; }
+    .legend { display:flex; flex-wrap:wrap; gap:8px 14px; margin-top:12px; }
+    .legend span { display:flex; align-items:center; gap:6px; color:var(--muted); font-size:12px; }
+    .legend i { width:14px; height:4px; border-radius:2px; display:block; }
+    footer { margin-top:28px; padding-top:18px; border-top:1px solid var(--rule); text-align:center; font-size:13px; color:var(--muted); }
+    footer a { display:inline-block; margin-top:6px; color:var(--accent); font-weight:600; text-decoration:none; }
+    .state { text-align:center; padding:80px 12px; color:var(--muted); }
+    .state h1 { color:var(--text); font-size:22px; }
+    .spinner { width:28px; height:28px; border-radius:50%; border:3px solid #DADCF5; border-top-color:var(--accent); margin:0 auto 14px; animation:spin 0.9s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+<main>
+  <section id="loading" class="state"><div class="spinner"></div><p data-t="loading">Loading the schedule…</p></section>
+
+  <section id="gone" class="state" hidden>
+    <h1 data-t="goneTitle">This schedule is no longer shared</h1>
+    <p data-t="goneText">Ask for a new link if you still need it.</p>
+  </section>
+
+  <section id="error" class="state" hidden>
+    <h1 data-t="errorTitle">Couldn't load the schedule</h1>
+    <p data-t="errorText">Check your connection and reload the page.</p>
+  </section>
+
+  <section id="schedule" hidden>
+    <div class="brand"><i></i><span data-t="eyebrow">Shift schedule</span></div>
+    <h1 id="name"></h1>
+    <p class="updated" id="updated"></p>
+
+    <div class="label"><span data-t="next">Next shifts</span></div>
+    <div class="shifts" id="next"></div>
+
+    <div class="label"><span id="monthTitle"></span>
+      <span class="nav"><button id="prev" aria-label="Previous month">‹</button><button id="nextMonth" aria-label="Next month">›</button></span>
+    </div>
+    <div class="month"><div class="grid" id="grid"></div></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <footer>
+    <span data-t="shared">Shared from Nursly, the shift calendar for nurses</span><br>
+    <a href="{% include app-store-url.html ct="schedule-link" %}" rel="noopener" data-t="get">Get Nursly on the App Store →</a>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var PROJECT = "nurslyapp01";
+  var lang = (navigator.language || "en").slice(0, 2).toLowerCase();
+  var T = {
+    en: { loading:"Loading the schedule…", goneTitle:"This schedule is no longer shared", goneText:"Ask for a new link if you still need it.", errorTitle:"Couldn't load the schedule", errorText:"Check your connection and reload the page.", eyebrow:"Shift schedule", next:"Next shifts", shared:"Shared from Nursly, the shift calendar for nurses", get:"Get Nursly on the App Store →", noNext:"No upcoming shifts yet.", today:"Today", nextDay:"next day", updated:"Updated {t}", tzNote:"times in {c} time", fallbackName:"Shift schedule" },
+    de: { loading:"Dienstplan wird geladen…", goneTitle:"Dieser Dienstplan wird nicht mehr geteilt", goneText:"Bitte um einen neuen Link, wenn du ihn noch brauchst.", errorTitle:"Dienstplan konnte nicht geladen werden", errorText:"Prüfe deine Verbindung und lade die Seite neu.", eyebrow:"Dienstplan", next:"Nächste Dienste", shared:"Geteilt mit Nursly, dem Dienstplan für Pflegekräfte", get:"Nursly im App Store →", noNext:"Noch keine kommenden Dienste.", today:"Heute", nextDay:"Folgetag", updated:"Aktualisiert {t}", tzNote:"Zeiten in {c}er Zeit", fallbackName:"Dienstplan" },
+    es: { loading:"Cargando el horario…", goneTitle:"Este horario ya no se comparte", goneText:"Pide un enlace nuevo si aún lo necesitas.", errorTitle:"No se pudo cargar el horario", errorText:"Revisa tu conexión y recarga la página.", eyebrow:"Horario de turnos", next:"Próximos turnos", shared:"Compartido desde Nursly, el calendario de turnos para enfermería", get:"Descarga Nursly en el App Store →", noNext:"Aún no hay turnos próximos.", today:"Hoy", nextDay:"día siguiente", updated:"Actualizado {t}", tzNote:"horas de {c}", fallbackName:"Horario de turnos" },
+    it: { loading:"Caricamento dei turni…", goneTitle:"Questi turni non sono più condivisi", goneText:"Chiedi un nuovo link se ti serve ancora.", errorTitle:"Impossibile caricare i turni", errorText:"Controlla la connessione e ricarica la pagina.", eyebrow:"Turni", next:"Prossimi turni", shared:"Condiviso da Nursly, il calendario turni per infermieri", get:"Scarica Nursly sull'App Store →", noNext:"Ancora nessun turno in programma.", today:"Oggi", nextDay:"giorno dopo", updated:"Aggiornato {t}", tzNote:"orari di {c}", fallbackName:"Turni" }
+  };
+  var t = T[lang] || T.en;
+  document.documentElement.lang = T[lang] ? lang : "en";
+  document.querySelectorAll("[data-t]").forEach(function (el) { if (t[el.dataset.t]) el.textContent = t[el.dataset.t]; });
+
+  function show(id) { ["loading", "gone", "error", "schedule"].forEach(function (s) { document.getElementById(s).hidden = s !== id; }); }
+
+  var id = decodeURIComponent((location.hash || "").slice(1));
+  if (!/^[A-Za-z0-9]{16,40}$/.test(id)) { show("gone"); return; }
+
+  // Firestore REST value → plain JS
+  function val(v) {
+    if (!v) return null;
+    if ("stringValue" in v) return v.stringValue;
+    if ("integerValue" in v) return Number(v.integerValue);
+    if ("doubleValue" in v) return v.doubleValue;
+    if ("booleanValue" in v) return v.booleanValue;
+    if ("timestampValue" in v) return v.timestampValue;
+    if ("nullValue" in v) return null;
+    if ("arrayValue" in v) return (v.arrayValue.values || []).map(val);
+    if ("mapValue" in v) { var o = {}, f = v.mapValue.fields || {}; for (var k in f) o[k] = val(f[k]); return o; }
+    return null;
+  }
+
+  var url = "https://firestore.googleapis.com/v1/projects/" + PROJECT + "/databases/(default)/documents/shared_schedules/" + encodeURIComponent(id);
+  fetch(url, { cache: "no-store" }).then(function (r) {
+    if (r.status === 404 || r.status === 403) { show("gone"); return null; }
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }).then(function (doc) {
+    if (!doc) return;
+    var d = {}; for (var k in (doc.fields || {})) d[k] = val(doc.fields[k]);
+    render(d);
+  }).catch(function () { show("error"); });
+
+  function render(d) {
+    var tz = d.tz;
+    try { new Intl.DateTimeFormat("en", { timeZone: tz }); } catch (e) { tz = undefined; }
+    var loc = T[lang] ? (navigator.language || lang) : "en";
+    var hexOk = /^#[0-9A-Fa-f]{6}$/;
+    var shifts = (d.shifts || []).filter(function (s) { return s && s.s && s.e; }).map(function (s) {
+      return { start: new Date(s.s * 1000), end: new Date(s.e * 1000), title: String(s.t || ""), color: hexOk.test(s.c) ? s.c : "#6E80FF", allDay: !!s.a };
+    }).sort(function (a, b) { return a.start - b.start; });
+
+    var name = (d.name && String(d.name).trim()) || t.fallbackName;
+    document.getElementById("name").textContent = name;
+    document.title = name + " · Nursly";
+
+    // Parts of a date in the nurse's time zone
+    var partsFmt = new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" });
+    function key(date) { return partsFmt.format(date); } // YYYY-MM-DD
+    var timeFmt = new Intl.DateTimeFormat(loc, { timeZone: tz, hour: "2-digit", minute: "2-digit" });
+    var dayFmt = new Intl.DateTimeFormat(loc, { timeZone: tz, weekday: "short", day: "numeric", month: "short" });
+
+    // Updated line
+    var upd = d.updatedAt ? new Date(d.updatedAt) : null, line = "";
+    if (upd && !isNaN(upd)) {
+      var mins = Math.round((Date.now() - upd) / 60000), rtf = new Intl.RelativeTimeFormat(loc, { numeric: "auto" });
+      var rel = mins < 60 ? rtf.format(-Math.max(mins, 0), "minute") : mins < 1440 ? rtf.format(-Math.round(mins / 60), "hour") : rtf.format(-Math.round(mins / 1440), "day");
+      line = t.updated.replace("{t}", rel);
+    }
+    var viewerTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (tz && viewerTz !== tz) {
+      var city = tz.split("/").pop().replace(/_/g, " ");
+      line += (line ? " · " : "") + t.tzNote.replace("{c}", city);
+    }
+    document.getElementById("updated").textContent = line;
+
+    // Next shifts
+    var now = new Date(), todayKey = key(now);
+    var upcoming = shifts.filter(function (s) { return s.end > now; }).slice(0, 6);
+    var next = document.getElementById("next");
+    if (!upcoming.length) {
+      var e = document.createElement("div"); e.className = "empty"; e.textContent = t.noNext; next.appendChild(e);
+    }
+    upcoming.forEach(function (s) {
+      var row = document.createElement("div"); row.className = "shift" + (s.start <= now && s.end > now || key(s.start) === todayKey ? " now" : "");
+      var bar = document.createElement("i"); bar.className = "bar"; bar.style.background = s.color;
+      var what = document.createElement("div"); what.className = "what";
+      var b = document.createElement("b"); b.textContent = s.title;
+      var sp = document.createElement("span");
+      if (s.allDay) { sp.textContent = ""; }
+      else {
+        var cross = key(s.start) !== key(new Date(s.end - 1));
+        sp.textContent = timeFmt.format(s.start) + " – " + timeFmt.format(s.end) + (cross ? " (" + t.nextDay + ")" : "");
+      }
+      what.appendChild(b); what.appendChild(sp);
+      var when = document.createElement("div"); when.className = "when";
+      if (key(s.start) === todayKey) { var em = document.createElement("em"); em.textContent = t.today; when.appendChild(em); }
+      var ds = document.createElement("span"); ds.textContent = dayFmt.format(s.start); when.appendChild(ds);
+      row.appendChild(bar); row.appendChild(what); row.appendChild(when); next.appendChild(row);
+    });
+
+    // Month grid
+    var byDay = {};
+    shifts.forEach(function (s) { var k = key(s.start); (byDay[k] = byDay[k] || []).push(s); });
+    var cur = todayKey.split("-").map(Number); // [y, m, d]
+    var y = cur[0], m = cur[1];
+    var first = shifts.length ? key(shifts[0].start).split("-").map(Number) : cur;
+    var last = shifts.length ? key(shifts[shifts.length - 1].start).split("-").map(Number) : cur;
+    function idx(yy, mm) { return yy * 12 + mm; }
+    var minI = Math.min(idx(first[0], first[1]), idx(y, m)), maxI = Math.max(idx(last[0], last[1]), idx(y, m));
+
+    var monthFmt = new Intl.DateTimeFormat(loc, { month: "long", year: "numeric", timeZone: "UTC" });
+    var wdFmt = new Intl.DateTimeFormat(loc, { weekday: "narrow", timeZone: "UTC" });
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+    function drawMonth() {
+      document.getElementById("monthTitle").textContent = monthFmt.format(new Date(Date.UTC(y, m - 1, 1)));
+      var grid = document.getElementById("grid"); grid.textContent = "";
+      for (var i = 0; i < 7; i++) { // Monday first; 2024-01-01 was a Monday
+        var w = document.createElement("div"); w.className = "wd"; w.textContent = wdFmt.format(new Date(Date.UTC(2024, 0, 1 + i))); grid.appendChild(w);
+      }
+      var lead = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
+      var days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+      for (var j = 0; j < lead; j++) grid.appendChild(document.createElement("div"));
+      for (var dd = 1; dd <= days; dd++) {
+        var k = y + "-" + pad(m) + "-" + pad(dd);
+        var cell = document.createElement("div"); cell.className = "day" + (k === todayKey ? " today" : "");
+        var n = document.createElement("span"); n.className = "n"; n.textContent = dd; cell.appendChild(n);
+        var list = byDay[k];
+        if (list) {
+          var marks = document.createElement("span"); marks.className = "marks" + (list.length > 1 ? " two" : "");
+          list.slice(0, 2).forEach(function (s) { var mk = document.createElement("i"); mk.style.background = s.color; mk.title = s.title; marks.appendChild(mk); });
+          cell.appendChild(marks);
+        }
+        grid.appendChild(cell);
+      }
+      document.getElementById("prev").disabled = idx(y, m) <= minI;
+      document.getElementById("nextMonth").disabled = idx(y, m) >= maxI;
+    }
+    document.getElementById("prev").onclick = function () { if (--m < 1) { m = 12; y--; } drawMonth(); };
+    document.getElementById("nextMonth").onclick = function () { if (++m > 12) { m = 1; y++; } drawMonth(); };
+    drawMonth();
+
+    // Legend: each shift type once
+    var seen = {}, legend = document.getElementById("legend");
+    shifts.forEach(function (s) {
+      if (seen[s.title]) return; seen[s.title] = 1;
+      var it = document.createElement("span"), sw = document.createElement("i"); sw.style.background = s.color;
+      it.appendChild(sw); it.appendChild(document.createTextNode(s.title)); legend.appendChild(it);
+    });
+
+    show("schedule");
+  }
+})();
+</script>
+</body>
+</html>
