@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Privacy Policy
-description: How Nursly handles your data. Your shifts and earnings stay on your iPhone; we use limited, pseudonymous analytics to improve the app.
+description: How Nursly handles your data. Your shifts and earnings stay on your devices and in your private iCloud; we use limited, pseudonymous analytics to improve the app.
 permalink: /privacy
 search_title: "Privacy Policy"
 search_type: Page
@@ -9,14 +9,15 @@ search_keywords: "privacy data policy gdpr analytics cookies delete"
 ---
 <main class="wrap doc">
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: October 14, 2026</p>
+  <p class="updated">Last updated: December 26, 2026</p>
 
-  <div class="card"><p><strong>Short version:</strong> Nursly has no accounts. Your shift calendar, pay rates and earnings history are stored on your iPhone. We use a few trusted services to understand how the app is used, to process subscriptions and to receive feedback you choose to send. We don't sell your data, show ads or track you across other apps and websites.</p></div>
+  <div class="card"><p><strong>Short version:</strong> Nursly has no accounts. Your shift calendar, pay rates and earnings history are stored on your devices and, if iCloud is on, in your private iCloud, which we can't access. If you create a schedule link, only your shift types and times are shared, and only with people who have the link. We use a few trusted services to understand how the app is used, to process subscriptions and to receive feedback you choose to send. We don't sell your data, show ads or track you across other apps and websites.</p></div>
 
   <p>This Privacy Policy explains how the Nursly iOS app ("the App") and the website nursly.app ("the Website") handle information. The App and the Website are operated by Dmytro Chirva ("we", "us"). By using the App or the Website you agree to this policy.</p>
 
-  <h2>1. Information stored on your device</h2>
-  <p>The shifts, shift types, templates, notes, pay rates, differentials, tax settings and earnings you enter are stored locally on your iPhone, inside the App's storage and a shared container used by the App's widgets. We do not upload this information to our servers. It is included in your device's own iCloud or computer backups if you have them enabled, which are governed by Apple.</p>
+  <h2>1. Information stored on your device and in your iCloud</h2>
+  <p>The shifts, shift types, templates, rotations, notes, pay rates, differentials and tax settings you enter are stored on your device, inside the App's storage and a shared container used by the App's widgets. If you are signed in to iCloud and iCloud is on for Nursly, they are also stored in your private iCloud database, so they appear on your other devices and come back after you reinstall the App or move to a new iPhone. Apple provides this storage. We cannot access your private iCloud database. You can turn this off in iOS Settings → your name → iCloud. Reminder, alarm and appearance settings stay on each device.</p>
+  <p><strong>Schedule link (only if you create one).</strong> When you tap Create link in the App, the following is stored in Google <a href="https://firebase.google.com/support/privacy">Firebase (Cloud Firestore)</a> so that the page nursly.app/s/ can show it: the type, color, start and end time of your shifts from the past 30 days to the next 6 months, the name you choose for the page, your time zone, and the time of the last update. Your pay, rates, notes and alarms are never included. Anyone who has the link can see this page, so share it only with people you trust. To control the link, the App signs in to Firebase Authentication anonymously: this creates a random identifier with no name, email or Apple ID. The page updates when your schedule changes. Stop sharing deletes the stored schedule right away, and Reset link deletes it and creates a new link.</p>
 
   <h2>2. Usage analytics</h2>
   <p>To understand which features are useful and where people get stuck, the App sends usage events to <a href="https://amplitude.com/privacy">Amplitude</a>, using Amplitude's EU data center. These events include, for example:</p>
@@ -52,10 +53,11 @@ search_keywords: "privacy data policy gdpr analytics cookies delete"
     <li>We don't sell or rent your personal information.</li>
     <li>We don't show ads, and the App doesn't use advertising identifiers or track you across other companies' apps and websites.</li>
     <li>We don't require an account, a name or an email address to use the App.</li>
+    <li>We don't use your shared schedule for analytics or anything other than showing the page you shared.</li>
   </ul>
 
   <h2>7. Data retention and deletion</h2>
-  <p>Data on your device stays until you delete it. You can delete individual shifts, or all of them in Settings → Data Management → Delete All Shifts. Deleting the App removes its data from your device. Feedback messages are kept as long as needed to handle them and improve the App. Analytics data is kept in aggregated or pseudonymous form for product analysis. To ask us to delete feedback or analytics associated with your installation, email us (see section 13).</p>
+  <p>Data on your device stays until you delete it. You can delete individual shifts, or all of them in Settings → Data Management → Delete All Shifts; with iCloud on, this also deletes them from your other devices and your iCloud. Deleting the App removes its data from that device, while your iCloud copy stays until you delete it (iOS Settings → your name → iCloud → Manage Account Storage). A shared schedule is deleted when you tap Stop sharing or Reset link. Feedback messages are kept as long as needed to handle them and improve the App. Analytics data is kept in aggregated or pseudonymous form for product analysis. To ask us to delete feedback or analytics associated with your installation, email us (see section 13).</p>
 
   <h2>8. Your rights</h2>
   <p>Depending on where you live — for example in the European Union, the United Kingdom, Canada, Australia or California — you may have the right to access, correct or delete personal information about you, to object to or restrict certain processing, and to complain to your local data protection authority. Because we don't run accounts, we may need a few details (for example the approximate date you sent feedback) to find information related to you. We don't sell personal information or share it for cross-context behavioral advertising.</p>

@@ -130,15 +130,29 @@ sitemap: false
   }
 
   var url = "https://firestore.googleapis.com/v1/projects/" + PROJECT + "/databases/(default)/documents/shared_schedules/" + encodeURIComponent(id);
-  fetch(url, { cache: "no-store" }).then(function (r) {
-    if (r.status === 404 || r.status === 403) { show("gone"); return null; }
-    if (!r.ok) throw new Error(r.status);
-    return r.json();
-  }).then(function (doc) {
-    if (!doc) return;
-    var d = {}; for (var k in (doc.fields || {})) d[k] = val(doc.fields[k]);
-    render(d);
-  }).catch(function () { show("error"); });
+  var lastStamp = null, loaded = false, y = null, m = null;
+
+  // Loads on open, then every minute while the page is visible and whenever it comes back into view,
+  // so changes made in the app show up without reloading.
+  function load() {
+    fetch(url, { cache: "no-store" }).then(function (r) {
+      if (r.status === 404 || r.status === 403) { show("gone"); loaded = true; return null; }
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (doc) {
+      if (!doc) return;
+      var d = {}; for (var k in (doc.fields || {})) d[k] = val(doc.fields[k]);
+      var stamp = d.updatedAt || doc.updateTime;
+      if (stamp !== lastStamp || !loaded) { lastStamp = stamp; render(d); }
+      else { setUpdated(d); }
+      loaded = true;
+    }).catch(function () { if (!loaded) show("error"); });
+  }
+  load();
+  setInterval(function () { if (document.visibilityState === "visible") load(); }, 60000);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") load(); });
+
+  var setUpdated = function () {};
 
   function render(d) {
     var tz = d.tz;
@@ -160,6 +174,7 @@ sitemap: false
     var dayFmt = new Intl.DateTimeFormat(loc, { timeZone: tz, weekday: "short", day: "numeric", month: "short" });
 
     // Updated line
+    setUpdated = function (d) {
     var upd = d.updatedAt ? new Date(d.updatedAt) : null, line = "";
     if (upd && !isNaN(upd)) {
       var mins = Math.round((Date.now() - upd) / 60000), rtf = new Intl.RelativeTimeFormat(loc, { numeric: "auto" });
@@ -172,11 +187,14 @@ sitemap: false
       line += (line ? " · " : "") + t.tzNote.replace("{c}", city);
     }
     document.getElementById("updated").textContent = line;
+    };
+    setUpdated(d);
 
     // Next shifts
     var now = new Date(), todayKey = key(now);
     var upcoming = shifts.filter(function (s) { return s.end > now; }).slice(0, 6);
     var next = document.getElementById("next");
+    next.textContent = "";
     if (!upcoming.length) {
       var e = document.createElement("div"); e.className = "empty"; e.textContent = t.noNext; next.appendChild(e);
     }
@@ -202,7 +220,7 @@ sitemap: false
     var byDay = {};
     shifts.forEach(function (s) { var k = key(s.start); (byDay[k] = byDay[k] || []).push(s); });
     var cur = todayKey.split("-").map(Number); // [y, m, d]
-    var y = cur[0], m = cur[1];
+    if (y === null) { y = cur[0]; m = cur[1]; }
     var first = shifts.length ? key(shifts[0].start).split("-").map(Number) : cur;
     var last = shifts.length ? key(shifts[shifts.length - 1].start).split("-").map(Number) : cur;
     function idx(yy, mm) { return yy * 12 + mm; }
@@ -242,6 +260,7 @@ sitemap: false
 
     // Legend: each shift type once
     var seen = {}, legend = document.getElementById("legend");
+    legend.textContent = "";
     shifts.forEach(function (s) {
       if (seen[s.title]) return; seen[s.title] = 1;
       var it = document.createElement("span"), sw = document.createElement("i"); sw.style.background = s.color;
